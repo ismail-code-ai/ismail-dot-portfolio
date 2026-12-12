@@ -1,0 +1,135 @@
+import { Camera, Points, Scene, ShaderMaterial, Vector4, WebGLRenderer } from 'three'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { particles, vertexShader, fragmentShader } from './particles'
+
+gsap.registerPlugin(ScrollTrigger)
+
+export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLImageElement) {
+  const stage = track.querySelector<HTMLElement>('.stage')!
+  const intro = stage.querySelector<HTMLElement>('.opening > div')!
+  const action = intro.querySelector('a')!
+  const mobile = matchMedia('(max-width: 760px)').matches
+  const renderer = new WebGLRenderer({ alpha: true, depth: false })
+  const canvas = renderer.domElement
+  canvas.setAttribute('aria-hidden', 'true')
+  const scene = new Scene()
+  const camera = new Camera()
+  const uniforms = {
+    faceBox: { value: new Vector4() },
+    productBox: { value: new Vector4() },
+    scale: { value: 1 },
+    uProgress: { value: 0 },
+  }
+  const material = new ShaderMaterial({
+    uniforms, vertexShader, fragmentShader, transparent: true, depthTest: false,
+  })
+  const reveal = product.cloneNode() as HTMLImageElement
+  reveal.className = 'reveal'
+  reveal.alt = ''
+  let trigger: ScrollTrigger | undefined
+  let geometry: ReturnType<typeof particles> | undefined
+  let distance = 0
+  let stageWidth = 0
+  let stageHeight = 0
+  let disposed = false
+  let last = -1
+  const observer = new ResizeObserver(layout)
+
+  function dispose() {
+    if (disposed) return
+    disposed = true
+    observer.disconnect()
+    trigger?.kill()
+    canvas.removeEventListener('webglcontextlost', dispose)
+    canvas.remove()
+    reveal.remove()
+    geometry?.dispose()
+    material.dispose()
+    renderer.dispose()
+    if (!renderer.getContext().isContextLost()) renderer.forceContextLoss()
+    track.classList.remove('moving')
+    track.style.removeProperty('--distance')
+    stage.style.removeProperty('--intro')
+    stage.style.removeProperty('--sharp')
+    action.inert = false
+  }
+
+  function draw(progress: number) {
+    if (disposed || last === progress) return
+    last = progress
+    const sharp = Math.max(0, (progress - .9) * 10)
+    stage.style.setProperty('--sharp', String(sharp))
+    stage.style.setProperty('--intro', String(Math.max(0, Math.min(1, (.36 - progress) * 6))))
+    action.inert = progress >= .36
+    uniforms.uProgress.value = progress
+    try {
+      renderer.render(scene, camera)
+    } catch {
+      dispose()
+    }
+  }
+
+  function layout() {
+    if (disposed) return
+    const bounds = stage.getBoundingClientRect()
+    const { width, height } = bounds
+    // Browsers may adjust scrollY before delivering a rotation's resize event.
+    // Retain the last rendered coordinate until both layout and range agree.
+    const previous = last
+    stageWidth = stage.clientWidth
+    stageHeight = stage.clientHeight
+    const compact = width <= 760 || height <= 700
+    // Round the range to whole hundreds for reproducible scroll checkpoints.
+    distance = Math.max(300, Math.round(height * (compact ? .75 : 1.6) / 100) * 100)
+    track.style.setProperty('--distance', distance + 'px')
+    const dpr = Math.min(devicePixelRatio, mobile ? 1.25 : 1.75)
+    renderer.setPixelRatio(dpr)
+    renderer.setSize(width, height, false)
+    uniforms.scale.value = dpr * Math.min(2.1, Math.max(.85, face.clientWidth / (mobile ? 350 : 410)))
+    function measure(image: HTMLImageElement, box: Vector4) {
+      const rect = image.getBoundingClientRect()
+      box.set((rect.left - bounds.left) / width, (rect.top - bounds.top) / height,
+        rect.width / width, rect.height / height)
+    }
+    measure(face, uniforms.faceBox.value)
+    // Match object-fit: contain when a short viewport constrains the portrait.
+    const faceBox = uniforms.faceBox.value
+    const fitted = Math.min(faceBox.z, faceBox.w * height * face.naturalWidth / face.naturalHeight / width)
+    faceBox.x += (faceBox.z - fitted) / 2
+    faceBox.z = fitted
+    measure(reveal, uniforms.productBox.value)
+    last = -1
+    if (trigger && previous > 0 && previous < 1) window.scrollTo(0, previous * distance)
+    trigger?.refresh()
+    draw(Math.min(1, Math.max(0, window.scrollY / distance)))
+  }
+
+  try {
+    geometry = particles(face, product, mobile ? 10000 : 24000)
+    const cloud = new Points(geometry, material)
+    cloud.frustumCulled = false
+    scene.add(cloud)
+    renderer.debug.onShaderError = () => queueMicrotask(dispose)
+    canvas.addEventListener('webglcontextlost', dispose)
+    stage.append(canvas, reveal)
+    track.classList.add('moving')
+    layout()
+    if (!disposed) {
+      trigger = ScrollTrigger.create({
+        trigger: track, start: 'top top', end: () => '+=' + distance,
+        onUpdate: self => {
+          if (stage.clientWidth === stageWidth && stage.clientHeight === stageHeight) {
+            draw(self.progress)
+          }
+        },
+      })
+      observer.observe(stage)
+      observer.observe(face)
+      observer.observe(intro)
+    }
+  } catch {
+    dispose()
+  }
+  return dispose
+}
