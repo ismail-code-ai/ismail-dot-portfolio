@@ -1,0 +1,61 @@
+export const copy = {
+  en: {
+    nav: { work: 'Work', about: 'About', tools: 'Tools', contact: 'Contact' },
+    skip: 'Skip to work',
+    name: 'ISMAIL',
+    intro: 'I build interactive websites and creative tools.',
+    work: 'Selected work',
+    about: 'About Ismail',
+    bio: 'I design and build interactive websites, browser tools and motion experiments. I like interfaces where the visual idea is also something you can use.',
+    tools: 'Tools I work with',
+    contact: 'Let’s connect.',
+    portrait: 'Dot portrait of Ismail',
+    smile: 'Ismail smiling',
+    theme: 'Theme',
+    options: ['System', 'Light', 'Dark'],
+    top: 'Back to top',
+  },
+  ar: {
+    nav: { work: 'المشاريع', about: 'عني', tools: 'الأدوات', contact: 'التواصل' },
+    skip: 'دوز للمشاريع',
+    name: 'إسماعيل',
+    intro: 'أصمّم وأطوّر مواقع تفاعلية وأدوات بصرية.',
+    work: 'مشاريع مختارة',
+    about: 'عن إسماعيل',
+    bio: 'كنصمّم ونطوّر مواقع تفاعلية، وأدوات كتخدم فالمتصفح، وتجارب بصرية بالحركة. كيعجبني التصميم اللي كتكون فيه الفكرة البصرية حتى حاجة تقدر تستعملها.',
+    tools: 'الأدوات اللي كنخدم بها',
+    contact: 'لنتواصل.',
+    portrait: 'صورة إسماعيل بالنقط',
+    smile: 'إسماعيل مبتسم',
+    theme: 'المظهر',
+    options: ['النظام', 'فاتح', 'داكن'],
+    top: 'الرجوع للأعلى',
+  },
+}
+
+export const projects = [
+  {
+    id: 'dotify', title: 'DOTIFY STUDIO', width: 1536, height: 660,
+    en: 'Turn images, type, logos and 3D forms into particle artwork. Compose, animate and export in the browser. Video formats depend on browser support.',
+    ar: 'حوّل الصور والكتابة والشعارات والأشكال ثلاثية الأبعاد إلى تصاميم بالنقط. ركّب المشهد وحرّكه وصدّره من المتصفح. صيغ الفيديو المتاحة كتختلف حسب المتصفح.',
+    alt: { en: 'Orbital Bloom in the DOTIFY particle editor', ar: 'تصميم Orbital Bloom داخل محرر النقط DOTIFY' },
+  },
+  {
+    id: 'memoires', title: 'MÉMOIRES', width: 1000, height: 563,
+    en: 'An educational documentary about 1939–1945. Scroll through eight chapters or read the text edition. The films are AI reconstructions, and some photo sources still need verification.',
+    ar: 'وثائقي تعليمي عن فترة 1939–1945 في ثمانية فصول مع نسخة للقراءة. الأفلام إعادة بناء بالذكاء الاصطناعي، وبعض مصادر الصور ما زالت تحتاج إلى التحقق.',
+    alt: { en: 'The illustrated chapter on the aftermath of war', ar: 'فصل مصوّر عن آثار الحرب' },
+  },
+  {
+    id: 'pulseform', title: 'Pulseform', width: 1000, height: 694,
+    en: 'A studio website concept in vanilla JavaScript. Explore services by scrolling and save a project brief locally. The client work is fictional.',
+    ar: 'تصوّر لموقع استوديو مبني بجافاسكريبت. تصفّح الخدمات بالتمرير واحفظ ملخّص المشروع محلياً. أعمال العملاء المعروضة خيالية.',
+    alt: { en: 'The Pulseform concept homepage with a gold hand', ar: 'الصفحة الرئيسية لتصوّر Pulseform مع يد ذهبية' },
+  },
+  {
+    id: 'nova-cinema', title: 'NOVA CINEMA', width: 1000, height: 1052,
+    en: 'A private editing workspace for cutting footage, adding captions and rendering MP4 files. It requires a local FFmpeg installation and PostgreSQL.',
+    ar: 'مساحة خاصة لتقطيع الفيديو وإضافة النصوص وإخراج ملفات MP4. تتطلب تثبيت FFmpeg محلياً وقاعدة بيانات PostgreSQL.',
+    alt: { en: 'NOVA editor showing synthetic test footage', ar: 'محرر NOVA مع فيديو اختباري اصطناعي' },
+  },
+]

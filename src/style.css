@@ -1,0 +1,130 @@
+@font-face {
+  font-family: Archivo;
+  src: url('/fonts/ArchivoBlack-Regular.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/Manrope.ttf');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url('/fonts/IBMPlexSansArabic-Regular.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url('/fonts/IBMPlexSansArabic-SemiBold.ttf');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #f1f0eb;
+  --black: #0b0b0b;
+  --red: #c42b32;
+  --line: color-mix(in srgb, currentColor 22%, transparent);
+  background: light-dark(var(--paper), #111112);
+  color: light-dark(#181819, var(--paper));
+  font: 500 100%/1.6 Manrope, Plex, sans-serif;
+}
+[data-theme="dark"] { color-scheme: dark }
+[data-theme="light"] { color-scheme: light }
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+.wrap { width: min(1360px, 90%); margin: auto }
+img { display: block; width: 100%; height: auto }
+a, button, select {
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+}
+a:not(.shot), button, select {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+a:hover, button:hover { text-decoration: underline; text-underline-offset: .3em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+.skip { position: absolute; inset-inline-start: 5%; top: -100px; padding: 0 1rem }
+.skip:focus { top: 1rem; background: var(--paper); color: var(--black); z-index: 1 }
+.stage { background: var(--black); color: var(--paper); color-scheme: dark }
+header, nav, footer, #about { display: flex; align-items: center; gap: clamp(1rem, 3vw, 3rem) }
+header { padding-block: 1.25rem; font-size: 1rem; font-weight: 600 }
+.brand { font: 400 1.4rem Archivo; letter-spacing: -.055em; margin-right: auto }
+[dir="rtl"] .brand { margin-right: 0; margin-left: auto }
+.brand::after {
+  content: '';
+  width: .34em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  margin: .4em 0 0 .12em;
+}
+.opening {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: calc(100svh - 84px);
+  padding-block: 2rem 5rem;
+}
+h1 { font: 400 min(11.7vw, 177px)/1 Archivo; letter-spacing: -.06em; margin-inline-start: -.055em }
+:lang(ar) h1 { font: 600 min(12vw, 180px)/1.35 Plex; letter-spacing: normal }
+.opening p { font-size: clamp(1.25rem, 2.2vw, 2.2rem); line-height: 1.32; max-width: 22ch; margin-block: 1.25rem 2rem }
+.action { gap: 1.4rem; border-bottom: 1px solid; font-weight: 700 }
+.action span { font-size: 1.5rem }
+.hero, .initial { width: min(100%, 67svh); justify-self: center; aspect-ratio: .87 }
+.hero {
+  filter: grayscale(1) contrast(1.55) brightness(1.65);
+  mask-image: radial-gradient(circle, black 1.5px, transparent 1.95px),
+              radial-gradient(ellipse, black 39%, transparent 72%);
+  mask-size: 4px 4px, 100% 100%;
+  mask-composite: intersect;
+}
+.initial {
+  display: grid;
+  place-content: center;
+  font: 400 min(47vw, 65svh)/1 Archivo;
+  background: radial-gradient(circle, var(--paper) 32%, transparent 35%) 0 0/9px 9px;
+  background-clip: text;
+  color: transparent;
+}
+section, footer { padding-block: clamp(3rem, 7vw, 7rem); border-bottom: 1px solid var(--line) }
+h2, h3 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.2; font-weight: 700 }
+h2:lang(en), h3 { letter-spacing: -.05em }
+h2:lang(ar) { line-height: 1.5; font-weight: 600 }
+h3 { font-size: clamp(1.75rem, 3vw, 3rem) }
+p { max-width: 54ch; font-size: clamp(1rem, 1.45vw, 1.2rem); margin-top: 1rem }
+article { display: grid; grid-template-columns: 52% 1fr; align-items: center; gap: 6%; margin-top: 5vw; scroll-margin: 1rem }
+#dotify { display: block; margin-top: 2rem }
+#dotify div { display: flex; justify-content: space-between; gap: 2rem; margin-top: 2rem }
+#dotify p { margin: 0 }
+#nova-cinema img { max-height: 420px; object-fit: contain; background: #111112 }
+#about { justify-content: space-between }
+.about { width: 35%; aspect-ratio: 62/60 }
+#tools p { max-width: none; text-align: match-parent; font-size: clamp(1.2rem, 2vw, 2rem) }
+footer { flex-wrap: wrap }
+footer a:last-child { margin-inline-start: auto }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 40px) }
+  header { flex-wrap: wrap; row-gap: 0; padding-block: .65rem; font-size: .94rem }
+  nav { order: 1; flex-basis: 100%; justify-content: space-between; gap: .4rem }
+  .brand { font-size: 1.17rem }
+  .opening { display: flex; flex-direction: column; align-items: start; min-height: auto; padding-block: 2rem 0 }
+  h1, :lang(ar) h1 { font-size: min(21vw, 6.5rem) }
+  .opening p { margin-block: .7rem 1rem }
+  .hero, .initial { align-self: center; width: min(100%, 24rem) }
+  article, #dotify div, #about { display: block }
+  article { margin-top: 3.5rem }
+  article div, #dotify div, .about { margin-top: 1.25rem }
+  .about { width: min(100%, 22rem) }
+  #dotify p { margin-top: 1rem }
+  footer h2 { width: 100% }
+}
