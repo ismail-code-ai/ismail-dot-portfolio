@@ -14,8 +14,8 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
   // Fix density for this mount so orientation changes never reshuffle identities.
   const constrained = navigator.hardwareConcurrency <= 4
   const count = mobile
-    ? (constrained || innerWidth < 360 ? 3000 : innerWidth < 410 ? 4000 : 5000)
-    : (constrained || innerWidth < 1280 ? 8000 : innerWidth < 1600 ? 10000 : 12000)
+    ? (constrained || innerWidth < 360 ? 3000 : 4000)
+    : (constrained || innerWidth < 1280 ? 8000 : 10000)
   const renderer = new WebGLRenderer({ alpha: true, depth: false })
   const canvas = renderer.domElement
   canvas.setAttribute('aria-hidden', 'true')
@@ -63,11 +63,11 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
 
   function draw(progress: number) {
     if (disposed || last === progress) return
-    const sharp = Math.max(0, (progress - .9) * 10)
+    const sharp = progress === 1 ? 1 : Math.max(0, (progress - .9) * 10)
     if (last < 0 || progress >= .9 || last >= .9) stage.style.setProperty('--sharp', String(sharp))
-    if (progress <= .36 || last <= .36) {
+    if (last < 0 || (progress > .19 && last < .36) || (last > .19 && progress < .36)) {
       intro.style.opacity = String(Math.max(0, Math.min(1, (.36 - progress) * 6)))
-      action.inert = progress >= .36
+      if (action.inert !== (progress >= .36)) action.inert = progress >= .36
     }
     last = progress
     uniforms.uProgress.value = progress
@@ -91,8 +91,13 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
     // Round the range to whole hundreds for reproducible scroll checkpoints.
     distance = Math.max(300, Math.round(height * (compact ? .75 : 1.6) / 100) * 100)
     track.style.setProperty('--distance', distance + 'px')
-    const dpr = Math.min(devicePixelRatio, mobile ? 1.5 : 1.25, Math.sqrt(1500000 / (width * height)))
-    renderer.setDrawingBufferSize(width, height, dpr)
+    const budget = constrained ? 800000 : 1500000
+    const dpr = Math.min(devicePixelRatio, mobile && !constrained ? 1.5 : 1.25,
+      Math.sqrt(budget / (width * height)))
+    // A font or locale change can reposition the portrait without resizing the buffer.
+    if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+      renderer.setDrawingBufferSize(width, height, dpr)
+    }
     uniforms.scale.value = dpr * Math.min(1.65, Math.max(.9, face.clientWidth / (mobile ? 320 : 395)))
     function measure(image: HTMLImageElement, box: Vector4) {
       const rect = image.getBoundingClientRect()

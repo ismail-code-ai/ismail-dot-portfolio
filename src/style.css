@@ -82,11 +82,8 @@ h1 { font: 400 min(11.7vw, 177px)/1 Archivo; letter-spacing: -.06em; margin-inli
 .action span { font-size: 1.5rem }
 .hero, .initial { width: min(100%, 67svh); justify-self: center; aspect-ratio: .87 }
 .hero {
-  filter: grayscale(1) contrast(1.55) brightness(1.65);
-  mask-image: radial-gradient(circle, black 1.5px, transparent 1.95px),
-              radial-gradient(ellipse, black 39%, transparent 72%);
-  mask-size: 4px 4px, 100% 100%;
-  mask-composite: intersect;
+  filter: grayscale(1) contrast(1.12) brightness(1.12);
+  mask-image: radial-gradient(ellipse, black 56%, transparent 75%);
 }
 .initial {
   display: grid;
@@ -175,8 +172,11 @@ footer a:last-child { margin-inline-start: auto }
 @media (max-width: 760px) and (min-height: 541px),
        (max-width: 1024px) and (orientation: portrait) and (min-height: 541px) {
   .moving .stage { display: flex; flex-direction: column }
-  .moving .opening { flex: 1; min-height: 0; margin-block: 0; justify-content: center }
-  .moving .hero { min-height: 0; object-fit: contain; width: min(100%, 45svh); max-width: 100%; max-height: 52svh }
+  .moving .opening { flex: 1; min-height: 0; margin-block: 0; justify-content: space-evenly }
+  .moving .opening > div { flex-shrink: 0 }
+  .moving h1 { font-size: min(23vw, 10svh) }
+  .moving .opening p { margin-block: .5rem .75rem }
+  .moving .hero { min-height: 0; object-fit: contain; width: min(98vw, 49svh); max-width: 98vw; max-height: 56svh }
 }
 
 @media (min-width: 761px) and (max-width: 1024px) and (orientation: portrait) {
@@ -193,4 +193,11 @@ footer a:last-child { margin-inline-start: auto }
   h2 { font-size: 7vw }
   h3 { font-size: 5vw }
   p, #tools p, footer { font-size: 3.2vw }
+}
+
+
+@media (min-width: 1025px) and (min-height: 701px) {
+  .moving .opening { padding-block: 0 3svh; min-height: calc(100svh - 84px) }
+  .moving .hero { width: min(48vw, 73svh, 730px); max-height: calc(97svh - 84px); object-fit: contain }
+  .moving h1 { font-size: min(12.6vw, 186px) }
 }

@@ -19,13 +19,13 @@ function sample(image: HTMLImageElement, portrait: boolean, count: number, rando
       const vignette = Math.max(0, Math.min(1, 3 - 10 * (x*x + y*y)))
       // Local contrast preserves eye sockets and lip edges at low densities.
       const stride = width * 4 * 6
-      const surround = i >= width * 6 && i < width * (height - 6)
+      const surround = i >= width * 6 && i < width * (height - 6) && i % width >= 6 && i % width < width - 6
         ? (original[offset - 24] + original[offset + 24] +
            original[offset - stride] + original[offset + stride]) / 1020
         : light
       const tone = Math.max(0, Math.min(1, light + .85 * (light - surround)))
       pixels.fill(tone * 255, offset, offset + 3)
-      total += Math.max(0, tone - .08) * vignette
+      total += Math.max(0, tone - .045) * vignette
     } else {
       // Keep the dim editor panels as well as the bright orbital arcs.
       total += .012 + Math.max(0, light - .09)
@@ -124,14 +124,14 @@ export const vertexShader = `
     float arc = 4.0 * t * (1.0 - t);
     vec2 start = faceBox.xy + position.xy * faceBox.zw;
     vec2 end = productBox.xy + destination.xy * productBox.zw;
-    vec2 bend = vec2(position.z, destination.z) * vec2(.036, .026);
+    vec2 bend = vec2(position.z, destination.z) * vec2(.022, .018);
     bend.y += .048 * (position.x - .5) * (1. - 2. * t);
     vec2 point = mix(start, end, t) + arc * bend;
     gl_Position = vec4(point * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
     float light = dot(ink, vec3(.3, .6, .1));
     float settle = smoothstep(.52, .90, uProgress);
     tint = mix(vec3(1., .996, .975) * min(1., light * 1.65), productColor, settle);
-    gl_PointSize = max(1., scale * (mix(1.05 + 1.22 * light, 1.55, settle) - .14 * arc));
+    gl_PointSize = max(1., scale * (mix(1.12 + 1.01 * light, 1.55, settle) - .14 * arc));
   }
 `
 export const fragmentShader = `
