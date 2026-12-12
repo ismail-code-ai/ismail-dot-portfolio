@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { copy, projects } from './content'
@@ -18,11 +19,22 @@ function preference(key: string, value?: string) {
 function Portrait({ slot, alt }: { slot: 'hero' | 'about', alt: string }) {
   const [failed, setFailed] = useState(false)
   const inputs = (window as Window & { portraits?: Record<string, string> }).portraits
-  const src = inputs?.[slot]
-  if (failed || !src?.startsWith('data:image/webp;base64,')) {
+  const injected = inputs?.[slot]
+  const preview = slot === 'hero' && import.meta.env.MODE === 'portrait-review'
+  const src = preview ? '/portrait.webp' : injected
+  if (failed || !src || !preview && !src.startsWith('data:image/webp;base64,')) {
     return slot === 'hero' ? <span className="initial" aria-hidden="true">I</span> : null
   }
   return <img className={slot} src={src} alt={alt} onError={() => setFailed(true)} />
+}
+
+async function decodeImage(image: HTMLImageElement) {
+  try {
+    await image.decode()
+  } catch (error) {
+    // A browser can reject decode() for an already loaded, drawable image.
+    if (!image.complete || !image.naturalWidth) throw error
+  }
 }
 
 function App() {
@@ -63,7 +75,7 @@ function App() {
       if (reduced.matches) return
       try {
         const [motion] = await Promise.all([
-          import('./motion'), face!.decode(), product!.decode(), document.fonts.ready,
+          import('./motion'), decodeImage(face!), decodeImage(product!), document.fonts.ready,
         ])
         if (generation !== current) return
         const anchor = document.getElementById(location.hash.slice(1))

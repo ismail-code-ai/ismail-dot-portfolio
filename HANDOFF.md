@@ -20,3 +20,7 @@ page.add_init_script("window.portraits=" + json.dumps(images))
 ```
 
 The static regression runner deliberately requests reduced motion. For motion checks, serve only dist on loopback as documented in QA-REPORT.md. Run the owner-only scripts in a second shell. They inject the crops into fresh browser contexts and leave captures under .private. Stop the server after review. Never serve the checkout or private directory.
+
+## Milestone 2 portrait review
+
+The standard Git build has no portrait and intentionally renders the initial. Automatic Git previews therefore cannot validate the portrait. For protected review only, supply the approved stripped WebP at ignored `.private/portrait.webp` and run `npm run build -- --mode portrait-review --outDir .private/review`. Keep the output isolated. Obtain explicit portrait approval before uploading, verify Vercel Authentication and deploy only the reviewed static files to Preview. Never promote this artifact to Production without separate owner approval covering public portrait use. Never commit personal assets.

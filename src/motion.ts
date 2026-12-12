@@ -9,7 +9,8 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
   const stage = track.querySelector<HTMLElement>('.stage')!
   const intro = stage.querySelector<HTMLElement>('.opening > div')!
   const action = intro.querySelector('a')!
-  const mobile = matchMedia('(max-width: 760px)').matches
+  const compactScreen = matchMedia('(max-width: 760px), (max-width: 1024px) and (orientation: portrait)')
+  const mobile = compactScreen.matches
   const renderer = new WebGLRenderer({ alpha: true, depth: false })
   const canvas = renderer.domElement
   canvas.setAttribute('aria-hidden', 'true')
@@ -79,7 +80,7 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
     const previous = last
     stageWidth = stage.clientWidth
     stageHeight = stage.clientHeight
-    const compact = width <= 760 || height <= 700
+    const compact = compactScreen.matches || height <= 700
     // Round the range to whole hundreds for reproducible scroll checkpoints.
     distance = Math.max(300, Math.round(height * (compact ? .75 : 1.6) / 100) * 100)
     track.style.setProperty('--distance', distance + 'px')

@@ -43,3 +43,7 @@ git ls-files .private dist
 - Served checks included skip focus, RTL, project fragment reload and compact layouts. The separate intercepted static regression passed all seven previous contexts. The private 390×844 clip uses 2% scroll increments forward and backward with endpoint holds at 20 fps, 128 frames. It illustrates positions. Timing measurements came from separate 80-interval animation-frame samples during scroll, with median/p95 of 16.7/33.4 ms desktop and 16.7/33.3 ms mobile. Software rendering varied across runs.
 - Verified selected crops by byte comparison against fresh crops. Git listed zero private or dist paths. Scanned build and candidate files for raw and base64 crop bytes and checked the four-image WebP allowlist. All passed.
 - WebKit executable unavailable. Physical Safari, hardware GPU performance, prolonged memory profiling and physical browser chrome resizing remain unverified.
+
+## Milestone 2 regression retest
+
+The previous private harness supplied an image missing from the deployed Git build. Without a hero image, motion initialization exits before shader compilation. Tested a served portrait-review build without image injection using Chromium 156. At 390 and 1440 px, forward and reverse frames matched at 0, 12, 42, 50, 72, 90 and 100 percent. Five-second hold and midpoint resize passed. Checked English and Arabic widths 320, 390, 980 and 1440, reduced motion, disabled JavaScript and unavailable WebGL. WebKit and physical Safari remain unverified.

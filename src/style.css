@@ -112,7 +112,7 @@ article { display: grid; grid-template-columns: 52% 1fr; align-items: center; ga
 #tools p { max-width: none; text-align: match-parent; font-size: clamp(1.2rem, 2vw, 2rem) }
 footer { flex-wrap: wrap }
 footer a:last-child { margin-inline-start: auto }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
   .wrap { width: calc(100% - 40px) }
   header { flex-wrap: wrap; row-gap: 0; padding-block: .65rem; font-size: .94rem }
   nav { order: 1; flex-basis: 100%; justify-content: space-between; gap: .4rem }
@@ -160,7 +160,7 @@ footer a:last-child { margin-inline-start: auto }
 }
 .moving ~ main #dotify .shot img { display: none }
 .moving ~ main #dotify .shot span { display: inline-block; text-decoration: underline; padding-block: .75rem }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
   .moving .opening { padding-top: 1svh }
   .moving .hero { width: min(100%, 24rem, 49svh) }
   .moving h1 { font-size: min(21vw, 10svh) }
@@ -172,8 +172,25 @@ footer a:last-child { margin-inline-start: auto }
   .moving .opening p { font-size: 1rem; margin-block: .4rem }
   .moving .hero { width: min(100%, 56svh) }
 }
-@media (max-width: 760px) and (min-height: 541px) {
+@media (max-width: 760px) and (min-height: 541px),
+       (max-width: 1024px) and (orientation: portrait) and (min-height: 541px) {
   .moving .stage { display: flex; flex-direction: column }
-  .moving .opening { flex: 1; min-height: 0; margin-block: 0 }
+  .moving .opening { flex: 1; min-height: 0; margin-block: 0; justify-content: center }
   .moving .hero { min-height: 0; object-fit: contain; width: auto; max-width: 100%; max-height: 49svh }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) and (orientation: portrait) {
+  .wrap { width: 90% }
+  header { font-size: 2.7vw; padding-block: 2vw }
+  .brand { font-size: 4.2vw }
+  nav { margin-top: 1vw }
+  .opening { padding-top: 4vw }
+  .opening p { font-size: 4.5vw; margin-block: 2vw }
+  .opening .action { font-size: 3vw }
+  .hero, .initial { width: min(90%, 46svh) }
+  .moving .hero { max-height: 53svh }
+  h1, :lang(ar) h1 { font-size: 20vw }
+  h2 { font-size: 7vw }
+  h3 { font-size: 5vw }
+  p, #tools p, footer { font-size: 3.2vw }
 }
