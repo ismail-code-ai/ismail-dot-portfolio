@@ -19,4 +19,4 @@ for slot in ("hero", "about"):
 page.add_init_script("window.portraits=" + json.dumps(images))
 ```
 
-Review scope ends at the static foundation. Wait for technical acceptance before Milestone 2.
+The static regression runner deliberately requests reduced motion. For motion checks, serve only dist on loopback as documented in QA-REPORT.md. Run the owner-only scripts in a second shell. They inject the crops into fresh browser contexts and leave captures under .private. Stop the server after review. Never serve the checkout or private directory.
