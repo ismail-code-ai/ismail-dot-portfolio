@@ -47,3 +47,9 @@ git ls-files .private dist
 ## Milestone 2 regression retest
 
 The previous private harness supplied an image missing from the deployed Git build. Without a hero image, motion initialization exits before shader compilation. Tested a served portrait-review build without image injection using Chromium 156. At 390 and 1440 px, forward and reverse frames matched at 0, 12, 42, 50, 72, 90 and 100 percent. Five-second hold and midpoint resize passed. Checked English and Arabic widths 320, 390, 980 and 1440, reduced motion, disabled JavaScript and unavailable WebGL. WebKit and physical Safari remain unverified.
+
+## Milestone 2.1 local review
+
+Typecheck, lint, default build and isolated portrait-review build passed. Vite flags the 638 kB lazy motion chunk. The default output excludes the portrait. Playwright Chromium 156 verified equal forward/reverse pixels and static buffer hashes at 0, 12, 42, 50, 72, 90 and 100 percent at 390 and 1440 px, five-second hold without redraw, midpoint resizing, scroll release, RTL widths, reduced motion, disabled JS and unavailable/lost WebGL.
+
+Headless software rendering with 80 timed scroll intervals measured 52–60 callbacks/s before and 60 after at 390 px, 22–23 before and 59–61 after at 1440 px. Counts tested were 3/4/5 thousand and 8/10/12 thousand. These are short callback measurements. Physical iPhone and Safari acceptance remain open. No new portrait has release approval.

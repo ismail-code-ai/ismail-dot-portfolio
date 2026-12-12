@@ -11,6 +11,11 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
   const action = intro.querySelector('a')!
   const compactScreen = matchMedia('(max-width: 760px), (max-width: 1024px) and (orientation: portrait)')
   const mobile = compactScreen.matches
+  // Fix density for this mount so orientation changes never reshuffle identities.
+  const constrained = navigator.hardwareConcurrency <= 4
+  const count = mobile
+    ? (constrained || innerWidth < 360 ? 3000 : innerWidth < 410 ? 4000 : 5000)
+    : (constrained || innerWidth < 1280 ? 8000 : innerWidth < 1600 ? 10000 : 12000)
   const renderer = new WebGLRenderer({ alpha: true, depth: false })
   const canvas = renderer.domElement
   canvas.setAttribute('aria-hidden', 'true')
@@ -51,18 +56,20 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
     if (!renderer.getContext().isContextLost()) renderer.forceContextLoss()
     track.classList.remove('moving')
     track.style.removeProperty('--distance')
-    stage.style.removeProperty('--intro')
+    intro.style.removeProperty('opacity')
     stage.style.removeProperty('--sharp')
     action.inert = false
   }
 
   function draw(progress: number) {
     if (disposed || last === progress) return
-    last = progress
     const sharp = Math.max(0, (progress - .9) * 10)
-    stage.style.setProperty('--sharp', String(sharp))
-    stage.style.setProperty('--intro', String(Math.max(0, Math.min(1, (.36 - progress) * 6))))
-    action.inert = progress >= .36
+    if (last < 0 || progress >= .9 || last >= .9) stage.style.setProperty('--sharp', String(sharp))
+    if (progress <= .36 || last <= .36) {
+      intro.style.opacity = String(Math.max(0, Math.min(1, (.36 - progress) * 6)))
+      action.inert = progress >= .36
+    }
+    last = progress
     uniforms.uProgress.value = progress
     try {
       renderer.render(scene, camera)
@@ -84,10 +91,9 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
     // Round the range to whole hundreds for reproducible scroll checkpoints.
     distance = Math.max(300, Math.round(height * (compact ? .75 : 1.6) / 100) * 100)
     track.style.setProperty('--distance', distance + 'px')
-    const dpr = Math.min(devicePixelRatio, mobile ? 1.25 : 1.75)
-    renderer.setPixelRatio(dpr)
-    renderer.setSize(width, height, false)
-    uniforms.scale.value = dpr * Math.min(2.1, Math.max(.85, face.clientWidth / (mobile ? 350 : 410)))
+    const dpr = Math.min(devicePixelRatio, mobile ? 1.5 : 1.25, Math.sqrt(1500000 / (width * height)))
+    renderer.setDrawingBufferSize(width, height, dpr)
+    uniforms.scale.value = dpr * Math.min(1.65, Math.max(.9, face.clientWidth / (mobile ? 320 : 395)))
     function measure(image: HTMLImageElement, box: Vector4) {
       const rect = image.getBoundingClientRect()
       box.set((rect.left - bounds.left) / width, (rect.top - bounds.top) / height,
@@ -107,7 +113,7 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
   }
 
   try {
-    geometry = particles(face, product, mobile ? 10000 : 24000)
+    geometry = particles(face, product, count)
     const cloud = new Points(geometry, material)
     cloud.frustumCulled = false
     scene.add(cloud)

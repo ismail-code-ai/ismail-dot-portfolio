@@ -1,21 +1,14 @@
 import { BufferAttribute, BufferGeometry } from 'three'
 
-// Interleave coordinate bits so neighboring samples tend to travel together.
-function spread(n: number) {
-  n = (n | (n << 8)) & 0x00ff00ff
-  n = (n | (n << 4)) & 0x0f0f0f0f
-  n = (n | (n << 2)) & 0x33333333
-  return (n | (n << 1)) & 0x55555555
-}
-
 function sample(image: HTMLImageElement, portrait: boolean, count: number, random: () => number) {
   const surface = document.createElement('canvas')
-  const width = surface.width = portrait ? 435 : 1024
+  const width = surface.width = portrait ? 348 : 768
   const height = surface.height = Math.round(width * image.naturalHeight / image.naturalWidth)
   const ctx = surface.getContext('2d')!
   ctx.drawImage(image, 0, 0, width, height)
   const pixels = ctx.getImageData(0, 0, width, height).data
-  const weights = new Float64Array(width * height)
+  const original = portrait ? pixels.slice() : pixels
+  const weights = new Float32Array(width * height)
   let total = 0
   for (let i = 0; i < weights.length; i++) {
     const offset = i * 4
@@ -24,7 +17,15 @@ function sample(image: HTMLImageElement, portrait: boolean, count: number, rando
       const x = (i % width) / width - .51
       const y = Math.floor(i / width) / height - .47
       const vignette = Math.max(0, Math.min(1, 3 - 10 * (x*x + y*y)))
-      total += Math.max(0, light - .105) * vignette
+      // Local contrast preserves eye sockets and lip edges at low densities.
+      const stride = width * 4 * 6
+      const surround = i >= width * 6 && i < width * (height - 6)
+        ? (original[offset - 24] + original[offset + 24] +
+           original[offset - stride] + original[offset + stride]) / 1020
+        : light
+      const tone = Math.max(0, Math.min(1, light + .85 * (light - surround)))
+      pixels.fill(tone * 255, offset, offset + 3)
+      total += Math.max(0, tone - .08) * vignette
     } else {
       // Keep the dim editor panels as well as the bright orbital arcs.
       total += .012 + Math.max(0, light - .09)
@@ -33,17 +34,54 @@ function sample(image: HTMLImageElement, portrait: boolean, count: number, rando
   }
   if (!total) throw new Error('No visible samples')
 
-  const points = []
+  const points: { x: number, y: number, offset: number }[] = []
   let pixel = 0
   for (let i = 0; i < count; i++) {
     const threshold = (i + random()) * total / count
-    while (weights[pixel] <= threshold) pixel++
+    while (pixel < weights.length - 1 && weights[pixel] <= threshold) pixel++
     const x = (pixel % width + random()) / width
     const y = (Math.floor(pixel / width) + random()) / height
-    const order = spread(Math.floor(x * 1024)) | (spread(Math.floor(y * 1024)) << 1)
-    points.push({ x, y, order, offset: pixel * 4 })
+    points.push({ x, y, offset: pixel * 4 })
   }
-  points.sort((a, b) => a.order - b.order)
+  // One bounded repulsion pass suppresses close pairs without a visible lattice.
+  if (portrait) {
+    const cells = Math.ceil(Math.sqrt(count * 2))
+    const heads = new Int32Array(cells * cells).fill(-1)
+    const next = new Int32Array(count)
+    const radius = .46 / Math.sqrt(count)
+    points.forEach((point, id) => {
+      const col = Math.floor(point.x * cells)
+      const row = Math.floor(point.y * cells)
+      for (let y = Math.max(0, row - 1); y <= Math.min(cells - 1, row + 1); y++) {
+        for (let x = Math.max(0, col - 1); x <= Math.min(cells - 1, col + 1); x++) {
+          for (let k = heads[y * cells + x]; k >= 0; k = next[k]) {
+            const other = points[k]
+            const dx = point.x - other.x
+            const dy = point.y - other.y
+            const d = Math.sqrt(dx * dx + dy * dy)
+            if (!d || d >= radius) continue
+            const push = .48 * (radius / d - 1)
+            point.x += dx * push
+            point.y += dy * push
+            other.x -= dx * push
+            other.y -= dy * push
+          }
+        }
+      }
+      next[id] = heads[row * cells + col]
+      heads[row * cells + col] = id
+    })
+  }
+  // Pair equal-mass horizontal strips, then pair by x within each strip.
+  // A sparse region on one side cannot split the face into disconnected blocks.
+  points.sort((a, b) => a.y - b.y)
+  const rows = Math.round(Math.sqrt(count) / 2)
+  for (let row = 0; row < rows; row++) {
+    const start = Math.floor(row * count / rows)
+    const end = Math.floor((row + 1) * count / rows)
+    const strip = points.slice(start, end).sort((a, b) => a.x - b.x)
+    for (let i = start; i < end; i++) points[i] = strip[i - start]
+  }
   const positions = new Float32Array(count * 3)
   const colors = new Float32Array(count * 3)
   points.forEach(({ x, y, offset }, id) => {
@@ -81,24 +119,25 @@ export const vertexShader = `
   uniform float uProgress, scale;
   varying vec3 tint;
   void main() {
-    float t = smoothstep(.12, .90, uProgress);
+    float t = uProgress / .90;
+    t = min(1., t * (1.22 - .22 * t));
     float arc = 4.0 * t * (1.0 - t);
     vec2 start = faceBox.xy + position.xy * faceBox.zw;
     vec2 end = productBox.xy + destination.xy * productBox.zw;
-    vec2 bend = vec2(position.z, destination.z) * vec2(.22, .24);
-    bend.y += .14 * sin(6.283185 * (position.x + .35 * t));
+    vec2 bend = vec2(position.z, destination.z) * vec2(.036, .026);
+    bend.y += .048 * (position.x - .5) * (1. - 2. * t);
     vec2 point = mix(start, end, t) + arc * bend;
     gl_Position = vec4(point * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
     float light = dot(ink, vec3(.3, .6, .1));
     float settle = smoothstep(.52, .90, uProgress);
     tint = mix(vec3(1., .996, .975) * min(1., light * 1.65), productColor, settle);
-    gl_PointSize = max(1., scale * (mix(1.2 + light, 1.65, settle) - .36 * arc));
+    gl_PointSize = max(1., scale * (mix(1.05 + 1.22 * light, 1.55, settle) - .14 * arc));
   }
 `
 export const fragmentShader = `
   varying vec3 tint;
   void main() {
-    float radius = length(gl_PointCoord - .5);
-    gl_FragColor = vec4(tint, 1. - smoothstep(.30, .5, radius));
+    vec2 delta = gl_PointCoord - .5;
+    gl_FragColor = vec4(tint, 1. - smoothstep(.078, .25, dot(delta, delta)));
   }
 `

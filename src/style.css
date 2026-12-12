@@ -133,7 +133,7 @@ footer a:last-child { margin-inline-start: auto }
 .moving { height: calc(100svh + var(--distance)); overflow-anchor: none }
 .moving .stage { position: sticky; top: 0; height: 100svh; isolation: isolate }
 .moving .hero { opacity: 0 }
-.moving .opening > div { opacity: var(--intro) }
+
 .moving canvas, .reveal, .moving .caption {
   position: absolute;
   pointer-events: none;
@@ -176,7 +176,7 @@ footer a:last-child { margin-inline-start: auto }
        (max-width: 1024px) and (orientation: portrait) and (min-height: 541px) {
   .moving .stage { display: flex; flex-direction: column }
   .moving .opening { flex: 1; min-height: 0; margin-block: 0; justify-content: center }
-  .moving .hero { min-height: 0; object-fit: contain; width: auto; max-width: 100%; max-height: 49svh }
+  .moving .hero { min-height: 0; object-fit: contain; width: min(100%, 45svh); max-width: 100%; max-height: 52svh }
 }
 
 @media (min-width: 761px) and (max-width: 1024px) and (orientation: portrait) {
