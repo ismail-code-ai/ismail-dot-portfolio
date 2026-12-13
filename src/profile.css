@@ -103,3 +103,59 @@
   .contact-links .read-link { font-size: 1rem }
   #tools dd { font-size: 1.0625rem }
 }
+
+#about h2 { font-size: clamp(2.6rem, 6.6 * var(--vw), 6.5rem); line-height: 1.2 }
+.about {
+  filter: grayscale(1) contrast(1.08);
+  clip-path: polygon(0 0, 86% 0, 100% 14%, 100% 100%, 0 100%);
+}
+#services { display: grid; grid-template-columns: 5fr 7fr; gap: 5vw }
+#services h2 { font-size: clamp(2.3rem, 5.7 * var(--vw), 5.7rem) }
+#services details { border-top: 1px solid var(--line) }
+#services details:last-child { border-bottom: 1px solid var(--line) }
+#services summary {
+  display: flex;
+  align-items: center;
+  gap: clamp(.65rem, 1.75vw, 2rem);
+  cursor: pointer;
+  padding-block: 1.35rem;
+  font-size: clamp(1.125rem, 2.1vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+#services summary::-webkit-details-marker { display: none }
+#services summary span { margin-inline-start: auto; font-weight: 400; font-size: 1.5rem }
+#services summary svg { width: clamp(30px, 3vw, 44px); flex-shrink: 0 }
+#services details[open] summary span { transform: rotate(45deg) }
+#services details[open] svg { stroke: light-dark(var(--red), #ff8084) }
+#services p { margin: 0; color: var(--muted) }
+#services a { margin: 1rem 0 1.75rem }
+#tools dd span { display: inline-flex; gap: .5em; align-items: center; min-height: 2.5em }
+#tools dd svg { width: 1.18em; height: 1.18em }
+#profile span:first-of-type { color: var(--subtle); font-size: .875em }
+@media (max-width: 760px) {
+  #services { display: block }
+  #services h2 { margin-bottom: 1.5rem }
+  #services summary { padding-block: .8rem }
+  #about h2 { font-size: 12vw }
+  .about { width: min(90%, 26rem); align-self: end }
+  #profile { gap: .55rem; flex-wrap: wrap }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #services summary :is(svg,span), #tools svg, #profile svg { transition: transform .35s ease }
+  #services summary:hover svg, #tools span:hover svg, #profile:hover svg { transform: rotate(-12deg) }
+  .about { transition: filter .65s }
+  .about:hover { filter: none }
+}
+
+.convergence { display: block; width: 100%; margin-bottom: clamp(2rem, 4vw, 5rem) }
+[dir="rtl"] .convergence { transform: scaleX(-1) }
+@media (max-width: 540px) {
+  .convergence path { stroke-width: 3.6px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .convergence { animation: gather linear both; animation-timeline: view(); animation-range: entry 0% cover 45% }
+    @keyframes gather { from { stroke-dashoffset: 32 } to { stroke-dashoffset: 0 } }
+  }
+}

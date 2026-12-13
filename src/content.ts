@@ -1,6 +1,6 @@
 export const copy = {
   en: {
-    nav: { work: 'Work', about: 'About', tools: 'Tools', contact: 'Contact' },
+    nav: { work: 'Work', about: 'About', services: 'Services', tools: 'Tools', contact: 'Contact' },
     menu: 'Menu',
     close: 'Close',
     open: 'Open menu',
@@ -17,7 +17,7 @@ export const copy = {
     skipCase: 'Skip to case study',
     about: 'I’m Ismail.',
     bio: 'I design and build interactive websites, browser tools and motion experiments.',
-    detail: 'I like it when the artwork itself does something useful. In Pulseform, an illustration of a hand doubles as the menu.',
+    detail: 'I built this site around a question I kept coming back to while making DOTIFY. What if each point knew where to go next?',
     tools: 'Tools I work with',
     interface: 'Interfaces',
     motion: 'Motion',
@@ -30,7 +30,7 @@ export const copy = {
     top: 'Back to top',
   },
   ar: {
-    nav: { work: 'المشاريع', about: 'عني', tools: 'الأدوات', contact: 'التواصل' },
+    nav: { work: 'المشاريع', about: 'عني', services: 'الخدمات', tools: 'الأدوات', contact: 'التواصل' },
     menu: 'القائمة',
     close: 'إغلاق',
     open: 'افتح القائمة',
@@ -47,7 +47,7 @@ export const copy = {
     skipCase: 'دوز لتفاصيل المشروع',
     about: 'أنا إسماعيل.',
     bio: 'كنصمّم ونطوّر مواقع تفاعلية، وأدوات كتخدم فالمتصفح، وتجارب بصرية بالحركة.',
-    detail: 'كيعجبني ملي الرسم نفسو كيولي أداة تقدر تستعملها. فمشروع Pulseform مثلاً، الرسم ديال اليد هو حتى القائمة اللي كتختار منها الخدمات.',
+    detail: 'ملي كنت كنطوّر DOTIFY، بقى كيدور فبالي سؤال واحد. واش تقدر كل نقطة تعرف فين خاصها تمشي؟ من هاد السؤال بدات فكرة هاد الموقع.',
     tools: 'الأدوات اللي كنخدم بها',
     interface: 'الواجهات',
     motion: 'الحركة',

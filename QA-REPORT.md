@@ -63,3 +63,12 @@ Tested built output, including real HTTP requests for both authorized review ima
 Repairs during review included restoring the browser Back position, applying stored preferences before first paint, keeping the translated section in view, correcting the indicator at the bottom of tall screens, avoiding clipping of the lowest points by a fixed surface and bounding large headings under WebKit page zoom.
 
 These checks use local Linux engines and emulated viewports. Physical iPhone Safari, device frame timing and authenticated Vercel browsing were not tested for Milestone 4. The earlier iPhone acceptance applies to 2.2. Both new private deployments still require verified Vercel access. See the private handoff for logs, scripts, captures, recordings, manifests and the release record.
+
+## Milestone 4.1 · 2026-12-13
+
+- Clean npm installation, typecheck, ESLint and both builds passed. Verified 23 standard files and 25 private files, including the two approved WebPs at their original hashes. The lazy motion chunk remains 637.96 kB minified and triggers the existing Vite warning.
+- Chromium 156 on loopback passed English and Arabic project navigation at ten sizes from 320 to 1920 CSS pixels. Tested the five section links, menu focus, saved preferences, all three service disclosures by keyboard, four direct case pages, history restoration, image errors and static alternatives. Reviewed phone and desktop captures. The Pulseform phone layout uses its genuine compact screenshot. MÉMOIRES keeps the full frame to preserve the title.
+- All seven opening checkpoints passed reversal and the artwork comparison against 2.2 at 390 × 844 and 1440 × 900. The comparison excludes navigation and the final link. Five seconds at midpoint produced no further point draws. Reduced motion and lost or unavailable WebGL retained the static path.
+- axe-core found no violations in 24 page scans and six open-menu scans. Some contrast checks require manual judgment. WebKitGTK 2.52.6 passed the phone, desktop and landscape flows plus 200% page zoom checks.
+- Device sizes are emulated. Physical iPhone Safari and authenticated Vercel review remain outstanding. The API was blocked during release checks. A Git preview alone cannot show the private assets.
+- Firefox ESR 153.5.1 passed section navigation, themes, language, direct pages and fallback checks at 320 × 640, 390 × 844, 844 × 390 and 1440 × 900 on a separate Linux display.

@@ -15,3 +15,9 @@
 The acceptance applies to the 2.2 implementation with its approved private input. Automatic Git previews show the privacy fallback. The closure commit changes documentation and ignore rules only. Neither approval nor this handoff authorizes Production promotion.
 
 Local checks passed for both milestones. Private Preview verification and owner review are pending. Milestone 5 has not started. See [handoff](HANDOFF.md) and [QA](QA-REPORT.md).
+
+## Milestone 4.1 · visual review pending
+
+The dot monogram and matching grid menu introduce the same geometry used in the opening. Each project gets a full-width frame. Small screens use the supplied Pulseform phone capture. About keeps its own authorized crop, and the new Services disclosures lead to examples of each discipline. The eight tool marks and the one verified social link use Simple Icons 16.41.0 (CC0, respective trademarks remain with their owners).
+
+The portrait and About files stay in the private review build. Automatic Git builds still omit both. No changes to the renderer, camera, scroll distance or point pairing. The private Preview requires verified Vercel access. Stop for owner review before further milestones.
