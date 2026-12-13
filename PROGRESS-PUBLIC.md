@@ -1,7 +1,5 @@
-# Foundation and content
+# Portfolio progress
 
-The portfolio now supports English and Arabic, keyboard navigation, local fonts and system, light and dark themes. DOTIFY STUDIO leads a selection of four projects. The opening is static. Build, TypeScript, ESLint and Chromium layout checks passed. WebKit coverage is pending.
+Milestones 1 and 2 are complete. The portfolio supports English and Arabic, system and manual themes, keyboard navigation and four projects led by DOTIFY STUDIO.
 
-## Scroll interaction
-
-The opening supports a reversible, scroll-controlled particle transition with static alternatives. Desktop and narrow Chromium checks covered reversal, orientation changes and reduced motion. WebKit and physical device checks remain open.
+The owner approved the reversible scroll interaction on an iPhone in a protected Preview. Automated Chromium checks covered forward and reverse scrolling, stationary frames, responsive layouts and static fallbacks. The standard build keeps the dotted initial. Production remains unchanged.

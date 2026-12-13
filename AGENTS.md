@@ -1,6 +1,6 @@
 # Working agreement
 
-Use this checkout and check the branch and working tree before editing. Milestone 1 is accepted. Wait for Dot to accept Milestone 2 before starting Phase 3. Require explicit authorization for remote writes, publication or paid services.
+Use this checkout and check the branch and working tree before editing. Milestones 1 and 2 are accepted through 2.2. Account 2 continues only within its authorized scope. Require explicit authorization for remote writes and publication. Use free services only.
 
 Keep original materials outside the repository. Never stage portraits, derivatives, private captures, private addresses or research. Review every tracked asset and build output. Retain all OFL notices.
 

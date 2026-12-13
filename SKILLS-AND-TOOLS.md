@@ -8,3 +8,7 @@
 ## Milestone 2
 
 Used threejs-shaders for GPU attributes and uniforms, gsap-scrolltrigger for direct native progress and cleanup, frontend-design for the composition review and playwright-local-qa for browser checks. Three.js and GSAP are lazy runtime dependencies with notices in the build. FFmpeg encoded the private checkpoint sequence. Chromium used software WebGL.
+
+## Final review and transfer
+
+Impeccable UI Review and Accessibility Audit informed layout, focus and fallback checks. Playwright with Chromium and SwiftShader exercised the served private build. Browser frame capture and FFmpeg produced the forward and reverse recordings. The owner separately tested the protected Preview on an iPhone. Git verified the sanitized branch and Vercel CLI/API supplied deployment state, protection and file identifiers. Private transfer tools and inputs remain outside Git.

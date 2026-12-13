@@ -1,26 +1,24 @@
-# Local handoff
+# Account 2 handoff
 
-Use Node 24, then run `npm ci`, `npm run build` and `npm run dev` from the repository root. The standard build uses a dotted initial. Section links use fragments, including `#work`, `#dotify`, `#memoires`, `#pulseform`, `#nova-cinema`, `#about`, `#tools` and `#contact`.
+Milestones 1 and 2 are closed. The owner accepted the 2.2 protected Preview on iPhone. The accepted source is `fb42014e3109fd7d5d180de90412ca7f84db8024`. Start from the latest verified `feat/particle-portfolio` on `ismail-code-ai/ismail-dot-portfolio`. The closure commit adds documentation and ignore rules without changing the app.
 
-## Owner-only review
+## Reproduce
 
-Keep approved WebP crops in an ignored directory created with `mkdir -p -m 700 .private`. Use `hero.webp` and `about.webp` with metadata removed. Keep originals elsewhere. The local review command after building is `python3 .private/check.py`. The runner and screenshots stay in the private workspace.
+With Node 24 and npm 11 run `npm ci`, `npm run typecheck`, `npm run lint` and `npm run build`. The normal build in `dist` shows the dotted initial. Normal development uses `npm run dev`. The app is one page with fragment targets for work, individual projects, about, tools and contact.
 
-For another isolated review context, intercept all browser requests with Playwright, fulfill only local build files and abort everything else. Before navigation, pass the two crops in memory using this Python snippet with a fresh Playwright page. Never save the resulting data strings or expose a network preview.
+To reproduce the approved opening, follow the separate private transfer instructions. Place only the approved derivative at ignored `.private/portrait.webp`. Confirm `git check-ignore .private/portrait.webp` succeeds and `git ls-files .private dist` is empty. Run these commands from the checkout.
 
-```python
-import base64, json
-from pathlib import Path
-
-images = {}
-for slot in ("hero", "about"):
-    data = Path(".private", slot + ".webp").read_bytes()
-    images[slot] = "data:image/webp;base64," + base64.b64encode(data).decode()
-page.add_init_script("window.portraits=" + json.dumps(images))
+```sh
+npm run build -- --mode portrait-review --outDir .private/review
+python3 -m http.server 4182 --bind 127.0.0.1 --directory .private/review
 ```
 
-The static regression runner deliberately requests reduced motion. For motion checks, serve only dist on loopback as documented in QA-REPORT.md. Run the owner-only scripts in a second shell. They inject the crops into fresh browser contexts and leave captures under .private. Stop the server after review. Never serve the checkout or private directory.
+Serve only the output directory on loopback. Stop the server after testing. Keep the private package, QA output and recordings outside tracked paths. Do not replace the input with a previous candidate. Without this file, review the standard fallback only.
 
-## Milestone 2 portrait review
+## Release controls
 
-The standard Git build has no portrait and intentionally renders the initial. Automatic Git previews therefore cannot validate the portrait. For protected review only, supply the approved stripped WebP at ignored `.private/portrait.webp` and run `npm run build -- --mode portrait-review --outDir .private/review`. Keep the output isolated. Obtain explicit portrait approval before uploading, verify Vercel Authentication and deploy only the reviewed static files to Preview. Never promote this artifact to Production without separate owner approval covering public portrait use. Never commit personal assets.
+Keep the existing Vercel Hobby project and GitHub link. A sanitized feature push creates a protected Git Preview using Vite, `npm ci`, `npm run build` and `dist`. This build cannot show the private portrait. For authorized portrait reviews, verify Vercel Authentication and the Preview target before uploading only the isolated, inspected prebuilt output. Never upload the workspace. Verify the manifest, target and unchanged Production deployment. Record sensitive links privately.
+
+## Next ownership
+
+Account 2 will handle Milestone 3 (work and case studies), then Milestone 4 (personal content and interaction) when authorized. Preserve the accepted sequence, real imagery, native scrolling, RTL, keyboard paths and motion fallbacks. Keep private source links out of public copy. Check [QA](QA-REPORT.md) before and after changes. No merge, paid service, automatic promotion or Production update is authorized.
