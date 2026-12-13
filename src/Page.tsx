@@ -1,3 +1,4 @@
+import { Mark } from './Identity'
 import { useState, type ReactNode } from 'react'
 import { copy, type Locale } from './content'
 import { Contact, Profile } from './Profile'
@@ -31,7 +32,7 @@ export function Page({ locale, project, navigation, photos }: PageProps) {
   const t = copy[locale]
   const header = navigation ?? <header className={project ? undefined : 'over-art'}>
     <div className="wrap bar">
-      <a className="brand" href="/#top" dir="ltr" lang="en">ISMAIL</a>
+      <a className="brand" href="/#top" dir="ltr" lang="en"><Mark />ISMAIL</a>
       <nav aria-label={t.navigation}>{Object.entries(t.nav).map(([id, label]) =>
         <a key={id} href={'/#' + id}>{label}</a>
       )}</nav>

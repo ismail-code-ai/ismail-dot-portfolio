@@ -1,3 +1,4 @@
+import { Mark } from './Identity'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { copy, themes, type Locale, type Theme } from './content'
 
@@ -93,7 +94,7 @@ export function Navigation({ locale, theme, onLocale, onTheme, study }: Navigati
 
   return <header className={current === 'top' ? 'over-art' : undefined}>
     <div className="wrap bar">
-      <a className="brand" href="/#top" dir="ltr" lang="en">ISMAIL</a>
+      <a className="brand" href="/#top" dir="ltr" lang="en"><Mark />ISMAIL</a>
       <nav ref={desktop} aria-label={t.navigation}>{links}</nav>
       <button lang={other} className="language" onClick={() => onLocale(other)}>
         {other === 'ar' ? 'العربية' : 'English'}
@@ -110,9 +111,7 @@ export function Navigation({ locale, theme, onLocale, onTheme, study }: Navigati
           menu.current?.querySelector('a')?.focus()
           setExpanded(true)
         }}>
-        <svg width="26" height="18" viewBox="0 0 26 18" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M1 5h24M1 13h24" />
-        </svg>
+        <Mark menu />
       </button>
     </div>
     <dialog ref={menu} id="menu" aria-labelledby="menu-title" onClose={() => setExpanded(false)}

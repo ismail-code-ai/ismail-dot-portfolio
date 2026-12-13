@@ -5,18 +5,23 @@ import { projects, type Capture, type Project } from './projects'
 
 type ProjectProps = { project: Project, locale: Locale }
 
-function ProjectImage({ image, locale, lazy = false, className, full = false }: {
+function ProjectImage({ image, locale, lazy = false, className, full = false, compact }: {
   image: Capture
   locale: Locale
   lazy?: boolean
   className?: string
   full?: boolean
+  compact?: Capture
 }) {
   const [failed, setFailed] = useState(false)
   if (failed) return null
   const artwork = <img className={className} src={image.src} alt={image.alt[locale]}
     width={image.width} height={image.height} loading={lazy ? 'lazy' : 'eager'}
     onError={() => setFailed(true)} />
+  if (compact) return <picture>
+    <source media="(max-width: 540px)" srcSet={compact.src} width={compact.width} height={compact.height} />
+    {artwork}
+  </picture>
   if (!full) return artwork
   return <a className="full-image" id={'image-' + image.src.slice(1)} onClick={rememberLink} href={image.src}>
     {artwork}
@@ -29,17 +34,21 @@ export function SelectedWork({ locale }: { locale: Locale }) {
   return <section id="work" tabIndex={-1}>
     <h2>{t.work}</h2>
     <div className="work-list">
-      {projects.map(project => {
+      {projects.map((project, index) => {
         const flagship = project.id === 'dotify'
         return <article key={project.id} id={project.id} tabIndex={-1}>
           <div className="project-entry">
+            <div className="film-title">
+              <span aria-hidden="true" dir="ltr">0{index + 1}</span>
+              <h3 id={project.id + '-title'}><bdi dir="ltr" lang="en">{project.title}</bdi></h3>
+            </div>
             <div className="project-art">
-              <ProjectImage image={project.cover} className="cover" locale={locale} lazy={!flagship} />
+              <ProjectImage image={project.cover} className="cover" locale={locale} lazy={!flagship}
+                compact={project.id === 'pulseform' ? project.detail : undefined} />
               {flagship && project.detail &&
                 <ProjectImage image={project.detail} className="sculpture" locale={locale} lazy />}
             </div>
             <div className="project-text">
-              <h3 id={project.id + '-title'}><bdi dir="ltr" lang="en">{project.title}</bdi></h3>
               <p>{project.story[locale].summary}</p>
               <a href={project.path} className="read-link project-link" id={project.id + '-action'}
                 onClick={rememberLink} aria-labelledby={project.id + '-action ' + project.id + '-title'}>

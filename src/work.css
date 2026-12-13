@@ -11,37 +11,42 @@
   .preparing { height: calc(100svh + max(300px, round(75svh, 100px))) }
 }
 
-.work-list {
-  --gutter: clamp(2rem, 4.5vw, 4.5rem);
-  display: grid;
-  grid-template-columns: 1.235fr 1fr;
-  gap: clamp(3rem, 7vw, 7rem) var(--gutter);
-  margin-block-start: clamp(2rem, 4vw, 4rem);
+#work h2 { font-size: clamp(2.1rem, 8 * var(--vw), 7.6rem) }
+#work h2:lang(en), #services h2:lang(en) { font-family: Archivo, sans-serif; font-weight: 400; letter-spacing: -.075em }
+#work h2::after, #services h2::after {
+  content: ''; display: inline-block; width: .14em; aspect-ratio: 1;
+  background: var(--red); border-radius: 50%; margin-inline-start: .04em;
 }
-.work-list article { min-width: 0; scroll-margin-top: 2rem }
+.work-list { margin-top: clamp(2.5rem, 6vw, 6rem) }
+.work-list article { scroll-margin-top: 1.5rem }
+.work-list article + article { margin-top: clamp(4rem, 9vw, 9rem) }
 .project-entry { position: relative }
-.project-link::after { content: ''; position: absolute; inset: 0 }
+.film-title, .project-text { display: flex; align-items: center; gap: 1.25rem }
+.film-title { border-top: 1px solid var(--line); padding-block: clamp(1rem, 2vw, 2rem) }
+.film-title span { align-self: flex-start; color: var(--muted); font-variant-numeric: tabular-nums }
+.film-title h3 { font-size: min(5.45 * var(--vw), 5.6rem); line-height: 1.08 }
+.project-art { overflow: hidden }
 .project-art:empty { display: none }
-.project-art:not(:empty) + .project-text { padding-block-start: clamp(1.25rem, 2vw, 2rem) }
-.project-text p {
-  max-width: 45ch;
-  margin-block: .8rem;
-  text-wrap: pretty;
-  color: var(--muted);
+.project-link::after { content: ''; position: absolute; inset: 0 }
+.project-text { justify-content: space-between; margin-top: clamp(1rem, 2vw, 2rem) }
+.project-text p { margin: 0; max-width: 51ch; text-wrap: pretty }
+.project-text .read-link { flex-shrink: 0 }
+@media (max-width: 760px) {
+  .project-text { flex-direction: column; align-items: start; gap: .6rem }
+  .film-title { gap: .75rem }
+  .film-title span { font-size: .8rem }
+  .film-title h3 { font-size: min(8.6 * var(--vw), 3.5rem) }
+  .project-art { margin-inline: -20px }
+  #dotify .sculpture { aspect-ratio: 1.14; object-fit: cover }
 }
-#dotify, #nova-cinema { grid-column: 1 / -1 }
-#dotify .project-entry, #nova-cinema .project-entry {
-  display: grid;
-  gap: var(--gutter);
-  grid-template-columns: 1.85fr 1fr;
-  align-items: center;
+@media (prefers-reduced-motion: no-preference) {
+  .project-art img { transition: transform .75s cubic-bezier(.22,.7,.25,1) }
+  @media (hover: hover) { .project-entry:hover img { transform: scale(1.02) } }
+  @supports (animation-timeline: view()) {
+    .project-art { animation: curtain linear both; animation-timeline: view(); animation-range: entry 0% entry 55% }
+    @keyframes curtain { from { clip-path: inset(0 6%) } to { clip-path: inset(0) } }
+  }
 }
-#dotify .project-text, #nova-cinema .project-text { padding: 0 }
-#nova-cinema { border-top: 1px solid var(--line); padding-block-start: clamp(3rem, 6vw, 6rem) }
-#nova-cinema .project-entry { grid-template-columns: 1.235fr 1fr }
-#nova-cinema .project-art { order: 1 }
-#dotify .project-art:empty + .project-text,
-#nova-cinema .project-art:empty + .project-text { grid-column: 1 / -1 }
 .read-link, .back {
   display: inline-flex;
   align-items: center;
@@ -160,18 +165,9 @@
   .study-lead { flex-direction: column; align-items: start; gap: 1.25rem }
   .study-lead ul { justify-content: flex-start }
   [dir="rtl"] .study-lead ul { justify-content: flex-end }
-  .work-list p { font-size: 1.0625rem }
-  .work-list h3 { font-size: 1.85rem }
-  #dotify .project-entry { grid-template-columns: 1.45fr 1fr }
 }
 @media (max-width: 760px) {
-  .work-list, #dotify .project-entry, #nova-cinema .project-entry,
   .memoires .passage, .dotify .passage { display: block }
-  .work-list article + article { margin-top: 3.5rem }
-  .work-list .project-text, #dotify .project-text, #nova-cinema .project-text { padding-block-start: 1.25rem }
-  .work-list p { font-size: 1rem }
-  #nova-cinema { padding: 0; border: none }
-  #nova-cinema .project-art { max-width: 29rem }
   .moving .caption { flex-direction: column; align-items: start }
   .study h1 { font-size: calc(11.35 * var(--vw)) }
   .study-lead { margin-top: 1.25rem }
