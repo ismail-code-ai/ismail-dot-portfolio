@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>ISMAIL — Interactive websites and creative tools</title>
+    <script>
+      // Some engines magnify vw twice for fonts at page zoom. Bound only
+      // oversized display type by the layout width in CSS pixels.
+      {
+        const fitDisplay = () => {
+          document.documentElement.style.setProperty('--type-width', innerWidth / 100 + 'px')
+        }
+        fitDisplay()
+        addEventListener('resize', fitDisplay)
+      }
+      try {
+        const html = document.documentElement
+        const theme = localStorage.getItem('theme')
+        if (theme === 'light' || theme === 'dark') html.dataset.theme = theme
+        if (localStorage.getItem('locale') === 'ar') {
+          html.lang = 'ar'
+          html.dir = 'rtl'
+        }
+      } catch { /* Use system colors and English when storage is unavailable. */ }
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/work.css" />
+    <link rel="stylesheet" href="/src/navigation.css" />
+    <link rel="stylesheet" href="/src/profile.css" />
+  </head>
+  <body>
+    <template id="arabic"><!--arabic--></template>
+    <div id="root"><!--portfolio--></div>
+    <script>
+      {
+        const alternate = document.getElementById('arabic')
+        if (document.documentElement.lang === 'ar') {
+          document.getElementById('root').replaceChildren(alternate.content)
+        }
+        alternate.remove()
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

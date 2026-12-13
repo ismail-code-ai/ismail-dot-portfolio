@@ -1,0 +1,124 @@
+:root { --bar: 76px; scroll-padding-top: var(--bar) }
+header {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  font-weight: 600;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+header.over-art {
+  color-scheme: dark;
+  background: var(--black);
+  border-color: transparent;
+  color: var(--paper);
+}
+/* Let the pinned stage paint its own black surface. An opaque layer over
+   the canvas can cull points at the opposite edge in Chromium. */
+header.over-art:has(+ .moving .stage:not(.settled)) { background: transparent }
+header.over-art #menu { background: var(--black) }
+.bar, .bar nav, .menu-head, .menu-head button {
+  display: flex;
+  align-items: center;
+}
+.bar { height: var(--bar); gap: clamp(1.25rem, 2.3vw, 2.5rem) }
+.bar nav { gap: clamp(1.5rem, 3vw, 3rem); margin-inline-end: 1.25rem }
+.brand { font: 400 1.4rem Archivo; letter-spacing: -.055em; margin-right: auto }
+[dir="rtl"] .brand { margin-right: 0; margin-left: auto }
+.brand::after {
+  content: '';
+  width: .34em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  margin: .4em 0 0 .12em;
+}
+nav [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: .35em;
+  text-decoration-thickness: 2px;
+}
+.language { justify-content: center; min-width: 44px }
+.theme { position: relative; display: flex; align-items: center }
+.theme svg { position: absolute; inset-inline-start: .65rem; pointer-events: none }
+.theme select {
+  appearance: none;
+  padding-inline: 2.2rem 1.75rem;
+  line-height: 1.5;
+  border: 1px solid var(--control-edge);
+  border-radius: 6px;
+}
+.theme::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: .8rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  width: .34em;
+  height: .34em;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+.theme:hover select { border-color: currentColor }
+.compact-link, .toggle { display: none }
+.toggle { width: 44px; justify-content: center; margin-inline-end: -9px }
+header + .study { padding-block-start: calc(var(--bar) + clamp(1.5rem, 4vw, 4rem)) }
+header :is(button, a, select):active { opacity: .72 }
+
+html:has(#menu[open]) { overflow: clip }
+#menu {
+  color: inherit;
+  background: inherit;
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  border: 0;
+  margin: 0;
+  padding: 0 0 clamp(1.25rem, 5vh, 3rem);
+  inset: 0 0 auto;
+  overscroll-behavior: contain;
+}
+#menu::backdrop { background: var(--scrim) }
+.menu-head { height: var(--bar); justify-content: space-between }
+.menu-head button { gap: .7rem }
+#menu nav { margin-top: min(2vh, 1rem) }
+#menu a {
+  display: flex;
+  padding-block: .3em;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.5rem, min(8vw, 6.5vh), 3rem);
+  line-height: 1.4;
+  text-decoration: none;
+}
+#menu a:lang(en) { letter-spacing: -.04em }
+#menu a:focus-visible { outline-offset: 1px }
+#menu [aria-current]::after {
+  content: '';
+  background: var(--red);
+  height: .28em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-inline-start: .35em;
+}
+
+@media (max-width: 840px) {
+  :root { --bar: 64px }
+  .bar { gap: clamp(.75rem, 3.5vw, 1.75rem) }
+  .bar nav { display: none }
+  .compact-link, .toggle { display: inline-flex }
+  .brand { font-size: 1.17rem }
+  header { font-size: .95rem }
+}
+@media (max-width: 365px) {
+  .theme svg { display: none }
+  .theme select { padding-inline: .5rem 1.5rem }
+  .bar { gap: .6rem }
+}
+@media (max-height: 540px) {
+  :root { --bar: 44px }
+  .bar :focus-visible { outline-offset: -2px }
+  #menu { padding-bottom: .5rem }
+  #menu nav { margin-top: 0 }
+  #menu a { padding-block: .15em }
+}

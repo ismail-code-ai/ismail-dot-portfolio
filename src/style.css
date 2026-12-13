@@ -1,0 +1,227 @@
+@font-face {
+  font-family: Archivo;
+  src: url('/fonts/ArchivoBlack-Regular.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/Manrope.ttf');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url('/fonts/IBMPlexSansArabic-Regular.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url('/fonts/IBMPlexSansArabic-SemiBold.ttf');
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Wait for the Arabic template to replace the English fallback during parsing. */
+html:lang(ar) #arabic + #root { display: none }
+:root {
+  color-scheme: light dark;
+  --paper: #f1f0eb;
+  --black: #0b0b0b;
+  --red: #c42b32;
+  --vw: min(1vw, var(--type-width, 1vw));
+  --surface: light-dark(var(--paper), #111112);
+  --subtle: #b4b4ae;
+  --muted: light-dark(#595953, var(--subtle));
+  --scrim: rgb(0 0 0 / .55);
+  --control-edge: color-mix(in srgb, currentColor 58%, transparent);
+  --line: color-mix(in srgb, currentColor 22%, transparent);
+  background: var(--surface);
+  color: light-dark(#181819, var(--paper));
+  font: 500 100%/1.6 Manrope, Plex, sans-serif;
+}
+[data-theme="dark"] { color-scheme: dark }
+[data-theme="light"] { color-scheme: light }
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+.wrap { width: min(1360px, 90%); margin: auto }
+img { display: block; width: 100%; height: auto }
+a, button, select {
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+}
+a, button, select {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+a:where(:not(.project-link, .full-image, .next-project, .read-link)):hover, button:hover {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+/* A page-sized focus outline disappears beyond the viewport. Mark the
+   destination heading instead. Interactive controls keep their full ring. */
+:is(section, footer, #case, #top):focus-visible { outline: none }
+:is(section, footer, #case, #top):focus-visible :is(h1, h2) { position: relative }
+:is(section, footer, #case, #top):focus-visible :is(h1, h2)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -12px;
+  inset-block: .18em;
+  border-inline-start: 3px solid currentColor;
+}
+.skip { position: fixed; inset-inline-start: 5%; top: -100px; padding: 0 1rem }
+.skip:focus { top: 1rem; background: var(--paper); color: var(--black); z-index: 10 }
+.stage { background: var(--black); color: var(--paper); color-scheme: dark }
+.stage::before {
+  /* Keep the original art insets independent of the persistent navigation. */
+  content: '';
+  display: block;
+  height: 84px;
+  flex-shrink: 0;
+}
+.opening {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: calc(100svh - 84px);
+  padding-block: 2rem 5rem;
+}
+h1 { font: 400 min(11.7 * var(--vw), 177px)/1 Archivo; letter-spacing: -.06em; margin-inline-start: -.055em }
+@media (scripting: none) {
+  h1, #contact h2 { overflow-wrap: anywhere }
+}
+:lang(ar) h1 { font: 600 min(12 * var(--vw), 180px)/1.35 Plex; letter-spacing: normal }
+.opening p { font-size: clamp(1.25rem, 2.2vw, 2.2rem); line-height: 1.32; max-width: 22ch; margin-block: 1.25rem 2rem }
+.action { gap: 1.4rem; border-bottom: 1px solid; font-weight: 700 }
+.action span { font-size: 1.5rem }
+.outbound {
+  position: relative;
+  width: .68em;
+  height: .68em;
+  margin-inline: .15em;
+  border: solid currentColor;
+  border-width: .095em .095em 0 0;
+}
+.outbound::before {
+  content: '';
+  position: absolute;
+  width: 148%;
+  top: 0;
+  right: 0;
+  border-top: .095em solid;
+  transform: rotate(-45deg);
+  transform-origin: right top;
+}
+.hero, .initial { width: min(100%, 67svh); justify-self: center; aspect-ratio: .87 }
+.hero {
+  filter: grayscale(1) contrast(1.12) brightness(1.12);
+  mask-image: radial-gradient(ellipse, black 56%, transparent 75%);
+}
+.initial {
+  display: grid;
+  place-content: center;
+  font: 400 min(47 * var(--vw), 65svh)/1 Archivo;
+  background: radial-gradient(circle, var(--paper) 32%, transparent 35%) 0 0/9px 9px;
+  background-clip: text;
+  color: transparent;
+}
+section { padding-block: clamp(3rem, 7vw, 7rem); border-bottom: 1px solid var(--line) }
+h2, h3 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.2; font-weight: 700 }
+h2:lang(en), h3 { letter-spacing: -.05em }
+h2:lang(ar) { line-height: 1.5; font-weight: 600 }
+h3 { font-size: clamp(1.75rem, 3vw, 3rem) }
+p { max-width: 54ch; font-size: clamp(1rem, 1.45vw, 1.2rem); margin-top: 1rem }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .wrap { width: calc(100% - 40px) }
+  .stage::before { height: 88px; padding-block: .65rem }
+  .opening { display: flex; flex-direction: column; align-items: start; min-height: auto; padding-block: 2rem 0 }
+  h1, :lang(ar) h1 { font-size: min(21 * var(--vw), 6.5rem) }
+  .opening p { margin-block: .7rem 1rem }
+  .hero, .initial { align-self: center; width: min(100%, 24rem) }
+}
+
+.caption { display: none }
+.moving { height: calc(100svh + var(--distance)); overflow-anchor: none }
+.moving .stage { position: sticky; top: 0; height: 100svh; isolation: isolate }
+.moving .hero { opacity: 0 }
+
+.moving canvas, .reveal, .moving .caption {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+}
+.moving canvas { opacity: calc(1 - var(--sharp)) }
+.reveal, .moving .caption {
+  width: min(90%, 1360px, 137svh);
+  height: auto;
+  aspect-ratio: 1536/660;
+  opacity: var(--sharp);
+}
+.moving .caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  top: calc(min(19.336vw, 292.188px, 29.434svh) + 1rem);
+  bottom: auto;
+  aspect-ratio: auto;
+  margin-top: 50svh;
+  font-size: clamp(1.3rem, 3vw, 3rem);
+  font-weight: 700;
+}
+.caption a { visibility: hidden }
+.settled .caption a { visibility: visible; pointer-events: auto }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .moving .opening { padding-top: 1svh }
+  .moving .hero { width: min(100%, 24rem, 49svh) }
+  .moving h1 { font-size: min(21 * var(--vw), 10svh) }
+}
+@media (max-height: 540px) {
+  .moving .stage::before { height: 44px; padding: 0 }
+  .moving .opening { display: grid; min-height: 0; padding: 0 }
+  .moving h1 { font-size: min(10 * var(--vw), 15svh) }
+  .moving .opening p { font-size: 1rem; margin-block: .4rem }
+  .moving .hero { width: min(100%, 56svh) }
+}
+@media (max-height: 540px) and (max-width: 760px) {
+  .moving .stage::before { height: 88px }
+}
+@media (max-width: 760px) and (min-height: 541px),
+       (max-width: 1024px) and (orientation: portrait) and (min-height: 541px) {
+  .moving .stage { display: flex; flex-direction: column }
+  .moving .opening { flex: 1; min-height: 0; margin-block: 0; justify-content: space-evenly }
+  .moving .opening > div { flex-shrink: 0 }
+  .moving h1 { font-size: min(23 * var(--vw), 10svh) }
+  .moving .opening p { margin-block: .5rem .75rem }
+  .moving .hero { min-height: 0; object-fit: contain; width: min(98vw, 49svh); max-width: 98vw; max-height: 56svh }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) and (orientation: portrait) {
+  .wrap { width: 90% }
+  .stage::before { height: calc(44px + max(44px, 4.6vw)); padding-block: 2vw; margin-bottom: 1vw }
+  .opening { padding-top: 4vw }
+  .opening p { font-size: 4.5vw; margin-block: 2vw }
+  .opening .action { font-size: 3vw }
+  .hero, .initial { width: min(90%, 46svh) }
+  .moving .hero { max-height: 53svh }
+  h1, :lang(ar) h1 { font-size: calc(20 * var(--vw)) }
+  h2 { font-size: calc(7 * var(--vw)) }
+  h3 { font-size: calc(5 * var(--vw)) }
+}
+
+
+@media (min-width: 1025px) and (min-height: 701px) {
+  .moving .opening { padding-block: 0 3svh; min-height: calc(100svh - 84px) }
+  .moving .hero { width: min(48vw, 73svh, 730px); max-height: calc(97svh - 84px); object-fit: contain }
+  .moving h1 { font-size: min(12.6 * var(--vw), 186px) }
+}
