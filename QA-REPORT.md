@@ -24,3 +24,21 @@ Two short runs of 80 timed intervals each, scripted scroll, headless Chromium 15
 These timings do not measure presented iPhone frames. The owner's device review establishes visual acceptance. Automated WebKit was unavailable following a download HTTP 403. Physical frame timing, prolonged memory use and exhaustive Safari toolbar behavior remain unmeasured. The cloud proxy blocked direct Preview browsing. Deployment verification used Vercel metadata and file hashes. External demo workflows were outside this QA.
 
 Vite warns that the lazy motion chunk is 637.89 kB minified (176.22 kB gzip). npm reported an ESLint 9 deprecation and an esbuild install-script warning. Version changes were outside closure scope.
+
+## Milestone 3 · 2026-12-13
+
+The starting revision was `43ff50caadb6cff0b7a5a54f65cd7abdf54e1aff`. Archive CRCs and supplied checksums passed. All 34 baseline source files and 18 accepted review outputs matched. Tests used the built review on loopback port 4182 and standard output on 4183.
+
+| Check | Result |
+| --- | --- |
+| Build | Passed clean install, typecheck, ESLint, standard and review builds. The existing lazy motion chunk triggers Vite’s size warning at 637.96 kB minified, 176.24 kB gzip. |
+| Work | Passed all four pages in English and Arabic at widths 320, 375, 390, 768, 844 landscape, 980, 1024, 1366, 1440 and 1920. Checked dimensions, image decoding, full-size links, next-project loop and horizontal bounds. Reviewed desktop and phone captures. |
+| Navigation | Passed skip, keyboard activation, direct entry, article focus on return and no-script reading in both builds. Standard output makes no personal image or renderer request. |
+| Content | Public profile and DOTIFY source responded. Restricted access prevented anonymous demo verification. No demo buttons or private repository links ship. |
+| Accessibility | axe-core reported zero violations across 24 Chromium scans after correcting link names. Incomplete contrast checks still need human judgment. Automated scans do not certify accessibility. |
+| Opening | Passed seven forward and reverse checkpoints at 390 × 844 and 1440 × 900, unchanged buffers, five-second hold, midpoint resize, release, reduced motion and WebGL failure checks. The new endpoint includes the case-study action. |
+| Timing | Two Chromium 156 SwiftShader samples at each size, 80 animation intervals per run. Median 16.7 ms, p95 16.8–17.2 ms at 4,000 points and 16.8–17.6 ms at 10,000. No physical-device timing claim. |
+| Output | 23 standard files and 24 isolated files. Six project WebPs in each. Only the isolated output includes the approved opening. |
+| External checks | WebKit download blocked. No new physical iPhone test. Vercel access unavailable during local QA. Deployment and owner acceptance remain separate checks. |
+
+The private QA folder contains `works.py`, `test.py`, `axe.py`, `perf.py`, `record.py` and manifest checks. Run recordings and timing separately. Browser tests use desktop Chromium and viewport emulation.

@@ -12,3 +12,9 @@ Used threejs-shaders for GPU attributes and uniforms, gsap-scrolltrigger for dir
 ## Final review and transfer
 
 Impeccable UI Review and Accessibility Audit informed layout, focus and fallback checks. Playwright with Chromium and SwiftShader exercised the served private build. Browser frame capture and FFmpeg produced the forward and reverse recordings. The owner separately tested the protected Preview on an iPhone. Git verified the sanitized branch and Vercel CLI/API supplied deployment state, protection and file identifiers. Private transfer tools and inputs remain outside Git.
+
+## Account 2 · Milestone 3
+
+The ISMAIL design workflow and UI UX Pro Max informed the composition, keyboard paths and case-study return behavior. The kit and accepted opening took priority over generated palette and component suggestions. The Awesome DESIGN.md collection supplied references for alignment, image scale and type. Layout variants were evaluated directly in the app. No external design generation service received private material. Existing React, CSS, Three.js and GSAP covered the interaction without new runtime libraries.
+
+ImageMagick exported two supplied captures to metadata-free WebP. Hallmark and Impeccable reviewed code and rendered public pages. Their heuristic findings informed shorter copy, active feedback and control review. The specified paper color, dotted fallback, directional cues and honest project titles remain deliberate. Playwright, Chromium, axe-core and FFmpeg ran separately from the application dependencies. Private captures and tooling stay outside Git.

@@ -1,0 +1,188 @@
+/* The static opening uses Orbital Bloom here. Once the canvas shows it, the
+   next image gives the reader a different view of the same editor. */
+.sculpture { display: none }
+:is(.moving, .preparing) ~ main #dotify .cover:has(+ .sculpture) { display: none }
+:is(.moving, .preparing) ~ main #dotify .sculpture,
+#dotify .sculpture:only-child { display: block }
+
+/* Match the accepted scroll range while returning to an individual project. */
+.preparing { height: calc(100svh + round(160svh, 100px)) }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait), (max-height: 700px) {
+  .preparing { height: calc(100svh + max(300px, round(75svh, 100px))) }
+}
+
+.work-list {
+  --gutter: clamp(2rem, 4.5vw, 4.5rem);
+  display: grid;
+  grid-template-columns: 1.235fr 1fr;
+  gap: clamp(3rem, 7vw, 7rem) var(--gutter);
+  margin-block-start: clamp(2rem, 4vw, 4rem);
+}
+.work-list article { min-width: 0; scroll-margin-top: 2rem }
+.project-entry { position: relative }
+.project-link::after { content: ''; position: absolute; inset: 0 }
+.project-art:empty { display: none }
+.project-art:not(:empty) + .project-text { padding-block-start: clamp(1.25rem, 2vw, 2rem) }
+.project-text p {
+  max-width: 45ch;
+  margin-block: .8rem;
+  text-wrap: pretty;
+  color: var(--muted);
+}
+#dotify, #nova-cinema { grid-column: 1 / -1 }
+#dotify .project-entry, #nova-cinema .project-entry {
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: 1.85fr 1fr;
+  align-items: center;
+}
+#dotify .project-text, #nova-cinema .project-text { padding: 0 }
+#nova-cinema { border-top: 1px solid var(--line); padding-block-start: clamp(3rem, 6vw, 6rem) }
+#nova-cinema .project-entry { grid-template-columns: 1.235fr 1fr }
+#nova-cinema .project-art { order: 1 }
+#dotify .project-art:empty + .project-text,
+#nova-cinema .project-art:empty + .project-text { grid-column: 1 / -1 }
+.read-link, .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 700;
+  min-height: 44px;
+}
+.read-link { border-bottom: 1px solid }
+.arrow { display: inline-block; font: 400 1.35em/1 Manrope, sans-serif }
+:dir(rtl) > .arrow { scale: -1 1 }
+.read-link:hover { border-color: var(--red) }
+.read-link:active, .back:active { opacity: .78 }
+@media (prefers-reduced-motion: no-preference) {
+  .arrow { transition: translate 160ms ease-out }
+  :is(.next-project, .read-link):hover .arrow { translate: .25rem }
+  :is(.next-project, .read-link):dir(rtl):hover .arrow { translate: -.25rem }
+}
+
+/* Reading pages use the same outer edges as the project index. */
+.fallback { padding-block: 3rem }
+.study { padding-block: clamp(1.5rem, 4vw, 4rem) 0 }
+.study h1 {
+  font: 700 clamp(2rem, 9.4vw, 8.5rem)/1.1 Manrope, sans-serif;
+  letter-spacing: -.05em;
+  margin-block: clamp(1rem, 3vw, 3rem) 0;
+  margin-inline-start: -.045em;
+}
+.study-lead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-block: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 4vw, 4rem);
+}
+.study-lead p {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  line-height: 1.45;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+  max-width: 42ch;
+}
+.study-lead p:lang(ar) { letter-spacing: normal; line-height: 1.6 }
+.study-lead ul {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  gap: .4rem 1.15rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  font-size: .94rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0;
+}
+[dir="rtl"] .study-lead ul { justify-content: flex-start }
+.full-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  align-self: start;
+}
+.full-image > span {
+  display: flex;
+  gap: .6em;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  font-size: .9375rem;
+  color: var(--muted);
+}
+.full-image:hover > span { text-decoration: underline; text-underline-offset: .25rem }
+.study-body { display: grid; gap: clamp(2rem, 5vw, 5rem) }
+.story { display: grid; gap: clamp(2rem, 4vw, 4rem); align-content: start }
+.passage h2 {
+  font-size: clamp(1.5rem, 2.45vw, 2.5rem);
+  text-wrap: balance;
+}
+.passage p { text-wrap: pretty; line-height: 1.7; max-width: 58ch; margin-top: .8rem }
+.story .action { justify-self: start }
+.memoires .full-image { max-width: 1000px; justify-self: center }
+.memoires .passage, .dotify .passage {
+  display: grid;
+  gap: 3vw;
+  grid-template-columns: 2fr 3fr;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
+.memoires .passage p, .dotify .passage p { margin: 0 }
+.dotify .story .action { margin-inline-start: calc(40% + 1.8vw) }
+.pulseform .study-body { grid-template-columns: 1fr min(30%, 390px) }
+.pulseform .full-image:first-child { grid-column: 1 / -1; justify-self: center; max-width: 1000px }
+.pulseform .story { align-self: center }
+.nova-cinema .study-body { grid-template-columns: 1.1fr 1fr }
+.next-project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-block-start: clamp(3rem, 7vw, 7rem);
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+.next-project > :last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  font-size: clamp(1.6rem, 4.5vw, 4.5rem);
+  line-height: 1.25;
+  font-weight: 700;
+}
+.next-project bdi { letter-spacing: -.055em }
+
+@media (max-width: 1024px) {
+  .study-lead { flex-direction: column; align-items: start; gap: 1.25rem }
+  .study-lead ul { justify-content: flex-start }
+  [dir="rtl"] .study-lead ul { justify-content: flex-end }
+  .work-list p { font-size: 1.0625rem }
+  .work-list h3 { font-size: 1.85rem }
+  #dotify .project-entry { grid-template-columns: 1.45fr 1fr }
+}
+@media (max-width: 760px) {
+  .work-list, #dotify .project-entry, #nova-cinema .project-entry,
+  .memoires .passage, .dotify .passage { display: block }
+  .work-list article + article { margin-top: 3.5rem }
+  .work-list .project-text, #dotify .project-text, #nova-cinema .project-text { padding-block-start: 1.25rem }
+  .work-list p { font-size: 1rem }
+  #nova-cinema { padding: 0; border: none }
+  #nova-cinema .project-art { max-width: 29rem }
+  .moving .caption { flex-direction: column; align-items: start }
+  .study h1 { font-size: 11.35vw }
+  .study-lead { margin-top: 1.25rem }
+  .study-lead ul { font-size: .875rem; gap: .25rem 1rem }
+  .study-body, .pulseform .study-body, .nova-cinema .study-body { grid-template-columns: 100% }
+  .passage p, .memoires .passage p, .dotify .passage p { font-size: 1.0625rem; margin-top: .75rem }
+  .dotify .story .action { margin: 0 }
+  .pulseform .full-image:last-child { max-width: min(80%, 390px); justify-self: center }
+  .next-project { flex-direction: column; align-items: start; gap: .6rem }
+}
+@media (max-height: 540px) {
+  .moving .caption { flex-direction: row; align-items: center; font-size: 1.125rem; top: calc(29.434svh + 4px) }
+}

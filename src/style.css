@@ -26,6 +26,7 @@
   --paper: #f1f0eb;
   --black: #0b0b0b;
   --red: #c42b32;
+  --muted: light-dark(#595953, #b4b4ae);
   --line: color-mix(in srgb, currentColor 22%, transparent);
   background: light-dark(var(--paper), #111112);
   color: light-dark(#181819, var(--paper));
@@ -46,12 +47,15 @@ a, button, select {
   padding: 0;
   text-decoration: none;
 }
-a:not(.shot), button, select {
+a, button, select {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
-a:hover, button:hover { text-decoration: underline; text-underline-offset: .3em }
+a:where(:not(.project-link, .full-image, .next-project, .read-link)):hover, button:hover {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
 .skip { position: absolute; inset-inline-start: 5%; top: -100px; padding: 0 1rem }
 .skip:focus { top: 1rem; background: var(--paper); color: var(--black); z-index: 1 }
@@ -99,11 +103,6 @@ h2:lang(en), h3 { letter-spacing: -.05em }
 h2:lang(ar) { line-height: 1.5; font-weight: 600 }
 h3 { font-size: clamp(1.75rem, 3vw, 3rem) }
 p { max-width: 54ch; font-size: clamp(1rem, 1.45vw, 1.2rem); margin-top: 1rem }
-article { display: grid; grid-template-columns: 52% 1fr; align-items: center; gap: 6%; margin-top: 5vw; scroll-margin: 1rem }
-#dotify { display: block; margin-top: 2rem }
-#dotify div { display: flex; justify-content: space-between; gap: 2rem; margin-top: 2rem }
-#dotify p { margin: 0 }
-#nova-cinema img { max-height: 420px; object-fit: contain; background: #111112 }
 #about { justify-content: space-between }
 .about { width: 35%; aspect-ratio: 62/60 }
 #tools p { max-width: none; text-align: match-parent; font-size: clamp(1.2rem, 2vw, 2rem) }
@@ -118,15 +117,12 @@ footer a:last-child { margin-inline-start: auto }
   h1, :lang(ar) h1 { font-size: min(21vw, 6.5rem) }
   .opening p { margin-block: .7rem 1rem }
   .hero, .initial { align-self: center; width: min(100%, 24rem) }
-  article, #dotify div, #about { display: block }
-  article { margin-top: 3.5rem }
-  article div, #dotify div, .about { margin-top: 1.25rem }
-  .about { width: min(100%, 22rem) }
-  #dotify p { margin-top: 1rem }
+  #about { display: block }
+  .about { width: min(100%, 22rem); margin-top: 1.25rem }
   footer h2 { width: 100% }
 }
 
-.caption, .shot span { display: none }
+.caption { display: none }
 .moving { height: calc(100svh + var(--distance)); overflow-anchor: none }
 .moving .stage { position: sticky; top: 0; height: 100svh; isolation: isolate }
 .moving .hero { opacity: 0 }
@@ -147,7 +143,11 @@ footer a:last-child { margin-inline-start: auto }
   opacity: var(--sharp);
 }
 .moving .caption {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1rem;
   top: calc(min(19.336vw, 292.188px, 29.434svh) + 1rem);
   bottom: auto;
   aspect-ratio: auto;
@@ -155,8 +155,8 @@ footer a:last-child { margin-inline-start: auto }
   font-size: clamp(1.3rem, 3vw, 3rem);
   font-weight: 700;
 }
-.moving ~ main #dotify .shot img { display: none }
-.moving ~ main #dotify .shot span { display: inline-block; text-decoration: underline; padding-block: .75rem }
+.caption a { visibility: hidden }
+.settled .caption a { visibility: visible; pointer-events: auto }
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
   .moving .opening { padding-top: 1svh }
   .moving .hero { width: min(100%, 24rem, 49svh) }

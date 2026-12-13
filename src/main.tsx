@@ -1,9 +1,11 @@
 /// <reference types="vite/client" />
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { copy, projects } from './content'
+import { copy, type Locale } from './content'
+import { CaseStudy, SelectedWork } from './Work'
+import { projectAt, projects } from './projects'
 
-type Locale = keyof typeof copy
+const project = projectAt(location.pathname)
 const themes = ['system', 'light', 'dark']
 
 function preference(key: string, value?: string) {
@@ -38,7 +40,6 @@ async function decodeImage(image: HTMLImageElement) {
 }
 
 function App() {
-  const [missingProduct, setMissingProduct] = useState(false)
   const [locale, setLocale] = useState<Locale>(() => preference('locale') === 'ar' ? 'ar' : 'en')
   const [theme, setTheme] = useState(() => {
     const saved = preference('theme')
@@ -52,40 +53,60 @@ function App() {
     html.lang = locale
     html.dir = locale === 'ar' ? 'rtl' : 'ltr'
     html.dataset.theme = theme
-    document.title = 'ISMAIL — ' + t.work
+    document.title = project ? project.title + ' — ISMAIL' : 'ISMAIL — ' + t.work
     preference('locale', locale)
     preference('theme', theme)
   }, [locale, theme, t])
 
   useLayoutEffect(() => {
-    document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    const anchor = document.getElementById(location.hash.slice(1))
+    if (!anchor) return
+    // On a return from a case study, reserve the track before focusing the
+    // project. Its position should survive the asynchronous renderer import.
+    const track = document.getElementById('top')
+    if (track && anchor !== track && track.querySelector('.hero') &&
+        document.querySelector('#dotify .cover') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      track.classList.add('preparing')
+    }
+    anchor.focus({ preventScroll: true })
+    anchor.scrollIntoView()
   }, [])
 
   useEffect(() => {
+    if (project) return
     const track = document.getElementById('top')!
     const face = track.querySelector<HTMLImageElement>('.hero')
-    const product = document.querySelector<HTMLImageElement>('#dotify img')
-    if (!face || !product) return
+    const product = document.querySelector<HTMLImageElement>('#dotify .cover')
+    if (!face || !product) {
+      track.classList.remove('preparing')
+      return
+    }
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let generation = 0
     let cleanup: (() => void) | undefined
     async function sync() {
       const current = ++generation
       cleanup?.()
-      if (reduced.matches) return
+      if (reduced.matches) {
+        track.classList.remove('preparing')
+        return
+      }
+      const anchor = document.getElementById(location.hash.slice(1))
       try {
         const [motion] = await Promise.all([
           import('./motion'), decodeImage(face!), decodeImage(product!), document.fonts.ready,
         ])
         if (generation !== current) return
-        const anchor = document.getElementById(location.hash.slice(1))
         const offset = anchor?.getBoundingClientRect().top
+        track.classList.remove('preparing')
         cleanup = motion.mount(track, face!, product!)
         if (anchor && anchor !== track && offset !== undefined && Math.abs(offset) < innerHeight) {
           window.scrollBy(0, anchor.getBoundingClientRect().top - offset)
         }
       } catch {
-        // Image, module or WebGL unavailable. The static page is already usable.
+        if (generation !== current) return
+        track.classList.remove('preparing')
+        if (anchor === document.activeElement) anchor?.scrollIntoView()
       }
     }
     reduced.addEventListener('change', sync)
@@ -97,22 +118,30 @@ function App() {
     }
   }, [])
 
+  const header = <header className="wrap">
+    <a className="brand" href="/#top" dir="ltr">ISMAIL</a>
+    <nav>{Object.entries(t.nav).map(([key, label]) =>
+      <a key={key} href={'/#' + key}>{label}</a>
+    )}</nav>
+    <button lang={other} onClick={() => setLocale(other)}>
+      {other === 'ar' ? 'العربية' : 'English'}
+    </button>
+    <select aria-label={t.theme} value={theme} onChange={e => setTheme(e.target.value)}>
+      {themes.map((key, i) => <option key={key} value={key}>{t.options[i]}</option>)}
+    </select>
+  </header>
+
+  if (project) return <>
+    <a className="skip" href="#case">{t.skipCase}</a>
+    {header}
+    <CaseStudy project={project} locale={locale} />
+  </>
+
   return <>
     <a className="skip" href="#work">{t.skip}</a>
     <div id="top">
       <div className="stage">
-        <header className="wrap">
-          <a className="brand" href="#top" dir="ltr">ISMAIL</a>
-          <nav>{Object.entries(t.nav).map(([key, label]) =>
-            <a key={key} href={'#' + key}>{label}</a>
-          )}</nav>
-          <button lang={other} onClick={() => setLocale(other)}>
-            {other === 'ar' ? 'العربية' : 'English'}
-          </button>
-          <select aria-label={t.theme} value={theme} onChange={e => setTheme(e.target.value)}>
-            {themes.map((key, i) => <option key={key} value={key}>{t.options[i]}</option>)}
-          </select>
-        </header>
+        {header}
         <div className="opening wrap">
           <div>
             <h1>{t.name}</h1>
@@ -121,27 +150,16 @@ function App() {
           </div>
           <Portrait slot="hero" alt={t.portrait} />
         </div>
-        <div className="caption" aria-hidden="true" dir="ltr">DOTIFY STUDIO</div>
+        <div className="caption">
+          <bdi lang="en" dir="ltr">DOTIFY STUDIO</bdi>
+          <a href={projects[0].path} className="read-link">
+            {t.read} <span className="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </div>
     <main className="wrap">
-      <section id="work" tabIndex={-1}>
-        <h2>{t.work}</h2>
-        {projects.map(project =>
-          <article id={project.id} key={project.id}>
-            {!(missingProduct && project.id === 'dotify') && <a className="shot" href={'/' + project.id + '.webp'}>
-              {project.id === 'dotify' && <span>Orbital Bloom ↗</span>}
-              <img src={'/' + project.id + '.webp'} width={project.width} height={project.height}
-                onError={() => { if (project.id === 'dotify') setMissingProduct(true) }}
-                alt={project.alt[locale]} />
-            </a>}
-            <div>
-              <h3><a href={'#' + project.id} dir="ltr">{project.title}</a></h3>
-              <p>{project[locale]}</p>
-            </div>
-          </article>
-        )}
-      </section>
+      <SelectedWork locale={locale} />
       <section id="about">
         <div><h2>{t.about}</h2><p>{t.bio}</p></div>
         <Portrait slot="about" alt={t.smile} />

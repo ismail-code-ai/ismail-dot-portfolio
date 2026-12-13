@@ -58,13 +58,17 @@ export function mount(track: HTMLElement, face: HTMLImageElement, product: HTMLI
     track.style.removeProperty('--distance')
     intro.style.removeProperty('opacity')
     stage.style.removeProperty('--sharp')
+    stage.classList.remove('settled')
     action.inert = false
   }
 
   function draw(progress: number) {
     if (disposed || last === progress) return
     const sharp = progress === 1 ? 1 : Math.max(0, (progress - .9) * 10)
-    if (last < 0 || progress >= .9 || last >= .9) stage.style.setProperty('--sharp', String(sharp))
+    if (last < 0 || progress >= .9 || last >= .9) {
+      stage.style.setProperty('--sharp', String(sharp))
+      stage.classList.toggle('settled', sharp >= .9)
+    }
     if (last < 0 || (progress > .19 && last < .36) || (last > .19 && progress < .36)) {
       intro.style.opacity = String(Math.max(0, Math.min(1, (.36 - progress) * 6)))
       if (action.inert !== (progress >= .36)) action.inert = progress >= .36
