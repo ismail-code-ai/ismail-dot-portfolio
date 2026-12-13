@@ -63,10 +63,9 @@
 }
 
 /* Reading pages use the same outer edges as the project index. */
-.fallback { padding-block: 3rem }
 .study { padding-block: clamp(1.5rem, 4vw, 4rem) 0 }
 .study h1 {
-  font: 700 clamp(2rem, 9.4vw, 8.5rem)/1.1 Manrope, sans-serif;
+  font: 700 clamp(2rem, 9.4 * var(--vw), 8.5rem)/1.1 Manrope, sans-serif;
   letter-spacing: -.05em;
   margin-block: clamp(1rem, 3vw, 3rem) 0;
   margin-inline-start: -.045em;
@@ -174,7 +173,7 @@
   #nova-cinema { padding: 0; border: none }
   #nova-cinema .project-art { max-width: 29rem }
   .moving .caption { flex-direction: column; align-items: start }
-  .study h1 { font-size: 11.35vw }
+  .study h1 { font-size: calc(11.35 * var(--vw)) }
   .study-lead { margin-top: 1.25rem }
   .study-lead ul { font-size: .875rem; gap: .25rem 1rem }
   .study-body, .pulseform .study-body, .nova-cinema .study-body { grid-template-columns: 100% }

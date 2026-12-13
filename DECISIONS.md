@@ -20,6 +20,15 @@
 - Native links handle history and individual project fragments. Reserve the pinned height during a return visit and focus the corresponding article. Each image on a reading page opens the actual file. A failed capture leaves the text and navigation usable.
 - Only the public DOTIFY repository is linked. Demo flows still need anonymous verification. Keep the reconstruction and photo-source disclosure for MÉMOIRES, the fictional client disclosure for Pulseform and the local rendering and timeline limits for NOVA.
 
+## Profile, navigation and preferences
+
+- The review build uses the unchanged opening input and a separately approved photo for About. Vite defines the same two paths for static rendering and the client, and defaults this build to an ignored directory. The standard build gets no image paths. The older browser injection path is retired.
+- The home page and four case documents share `src/Page.tsx`. Preserve the English document and an inert Arabic template. A small script applies saved preferences before the full client starts. Disabled storage leaves theme and language controls usable in the open document.
+- Keep the header outside the pinned stage. Its transparent background over moving points prevents canvas clipping observed with an opaque layer in Chromium. The display-size limit uses CSS layout width to prevent a double zoom of viewport-relative fonts in WebKitGTK.
+- `src/Navigation.tsx` observes sections and uses a native modal dialog on small screens. The browser handles focus containment and Escape. Resizing to the desktop navigation transfers focus to the matching link. Locale changes preserve the nearby reading position.
+- `src/return.ts` records the departing link and scroll position on the current history entry. Back can then restore both as the renderer mounts. Standard links, native scrolling and browser history remain in control.
+- The tools come from the documented project stacks. The profile link is the only supplied contact method. The portrait and the About image have separate uses and neither is approved for public distribution.
+
 ## Release boundary
 
 The protected Preview approved for 2.2 is separate from the automatic Git Preview. Git contains the sanitized implementation. Production remains on `f69785e`. Public use of a personal asset and Production promotion each require explicit owner approval.

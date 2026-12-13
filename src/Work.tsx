@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { copy, type Locale } from './content'
+import { rememberLink } from './return'
 import { projects, type Capture, type Project } from './projects'
 
 type ProjectProps = { project: Project, locale: Locale }
@@ -17,9 +18,9 @@ function ProjectImage({ image, locale, lazy = false, className, full = false }: 
     width={image.width} height={image.height} loading={lazy ? 'lazy' : 'eager'}
     onError={() => setFailed(true)} />
   if (!full) return artwork
-  return <a className="full-image" href={image.src}>
+  return <a className="full-image" id={'image-' + image.src.slice(1)} onClick={rememberLink} href={image.src}>
     {artwork}
-    <span>{copy[locale].image} <span aria-hidden="true">↗</span></span>
+    <span>{copy[locale].image} <span aria-hidden="true" className="outbound" /></span>
   </a>
 }
 
@@ -41,7 +42,7 @@ export function SelectedWork({ locale }: { locale: Locale }) {
               <h3 id={project.id + '-title'}><bdi dir="ltr" lang="en">{project.title}</bdi></h3>
               <p>{project.story[locale].summary}</p>
               <a href={project.path} className="read-link project-link" id={project.id + '-action'}
-                aria-labelledby={project.id + '-action ' + project.id + '-title'}>
+                onClick={rememberLink} aria-labelledby={project.id + '-action ' + project.id + '-title'}>
                 {t.read} <span className="arrow" aria-hidden="true">→</span>
               </a>
             </div>
@@ -70,32 +71,21 @@ export function CaseStudy({ project, locale }: ProjectProps) {
     <div className="study-body">
       <ProjectImage image={project.cover} locale={locale} full />
       <div className="story">
-        {story.sections.map(section =>
-          <div className="passage" key={section.heading}>
+        {story.sections.map((section, index) =>
+          <div className="passage" key={index}>
             <h2>{section.heading}</h2>
             <p>{section.text}</p>
           </div>
         )}
-        {project.source && <a className="action" href={project.source}>
-          {t.source}<span aria-hidden="true">↗</span>
+        {project.source && <a className="action" href={project.source} id="source" onClick={rememberLink}>
+          {t.source}<span aria-hidden="true" className="outbound" />
         </a>}
       </div>
       {project.detail && <ProjectImage image={project.detail} locale={locale} full lazy />}
     </div>
-    <a className="next-project" href={next.path}>
+    <a className="next-project" href={next.path} id="next" onClick={rememberLink}>
       <span>{t.next}</span>
       <span><bdi dir="ltr" lang="en">{next.title}</bdi> <span className="arrow" aria-hidden="true">→</span></span>
     </a>
-  </main>
-}
-
-export function StaticIndex() {
-  return <main className="wrap fallback">
-    <h1>ISMAIL</h1>
-    <p>{copy.en.intro}</p>
-    <p lang="ar" dir="rtl">{copy.ar.intro}</p>
-    <a className="action" href="#work">Selected work · <span lang="ar" dir="rtl">المشاريع</span> ↓</a>
-    <SelectedWork locale="en" />
-    <a className="action" href="https://github.com/ismail-code-ai">GitHub ↗</a>
   </main>
 }

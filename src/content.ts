@@ -1,6 +1,10 @@
 export const copy = {
   en: {
     nav: { work: 'Work', about: 'About', tools: 'Tools', contact: 'Contact' },
+    menu: 'Menu',
+    close: 'Close',
+    open: 'Open menu',
+    navigation: 'Main navigation',
     skip: 'Skip to work',
     name: 'ISMAIL',
     intro: 'I build interactive websites and creative tools.',
@@ -11,10 +15,14 @@ export const copy = {
     image: 'Full image',
     next: 'Next project',
     skipCase: 'Skip to case study',
-    about: 'About Ismail',
-    bio: 'I design and build interactive websites, browser tools and motion experiments. I like interfaces where the visual idea is also something you can use.',
+    about: 'I’m Ismail.',
+    bio: 'I design and build interactive websites, browser tools and motion experiments.',
+    detail: 'I like it when the artwork itself does something useful. In Pulseform, an illustration of a hand doubles as the menu.',
     tools: 'Tools I work with',
-    contact: 'Let’s connect.',
+    interface: 'Interfaces',
+    motion: 'Motion',
+    workflow: 'Build and review',
+    contact: 'Let’s connect',
     portrait: 'Dot portrait of Ismail',
     smile: 'Ismail smiling',
     theme: 'Theme',
@@ -23,6 +31,10 @@ export const copy = {
   },
   ar: {
     nav: { work: 'المشاريع', about: 'عني', tools: 'الأدوات', contact: 'التواصل' },
+    menu: 'القائمة',
+    close: 'إغلاق',
+    open: 'افتح القائمة',
+    navigation: 'التنقّل الرئيسي',
     skip: 'دوز للمشاريع',
     name: 'إسماعيل',
     intro: 'أصمّم وأطوّر مواقع تفاعلية وأدوات بصرية.',
@@ -33,10 +45,14 @@ export const copy = {
     image: 'الصورة كاملة',
     next: 'المشروع التالي',
     skipCase: 'دوز لتفاصيل المشروع',
-    about: 'عن إسماعيل',
-    bio: 'كنصمّم ونطوّر مواقع تفاعلية، وأدوات كتخدم فالمتصفح، وتجارب بصرية بالحركة. كيعجبني التصميم اللي كتكون فيه الفكرة البصرية حتى حاجة تقدر تستعملها.',
+    about: 'أنا إسماعيل.',
+    bio: 'كنصمّم ونطوّر مواقع تفاعلية، وأدوات كتخدم فالمتصفح، وتجارب بصرية بالحركة.',
+    detail: 'كيعجبني ملي الرسم نفسو كيولي أداة تقدر تستعملها. فمشروع Pulseform مثلاً، الرسم ديال اليد هو حتى القائمة اللي كتختار منها الخدمات.',
     tools: 'الأدوات اللي كنخدم بها',
-    contact: 'لنتواصل.',
+    interface: 'الواجهات',
+    motion: 'الحركة',
+    workflow: 'البناء والمراجعة',
+    contact: 'لنتواصل',
     portrait: 'صورة إسماعيل بالنقط',
     smile: 'إسماعيل مبتسم',
     theme: 'المظهر',
@@ -46,3 +62,7 @@ export const copy = {
 }
 
 export type Locale = keyof typeof copy
+
+export const profile = 'https://github.com/ismail-code-ai'
+export const themes = ['system', 'light', 'dark'] as const
+export type Theme = typeof themes[number]

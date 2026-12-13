@@ -42,3 +42,24 @@ The starting revision was `43ff50caadb6cff0b7a5a54f65cd7abdf54e1aff`. Archive CR
 | External checks | WebKit download blocked. No new physical iPhone test. Vercel access unavailable during local QA. Deployment and owner acceptance remain separate checks. |
 
 The private QA folder contains `works.py`, `test.py`, `axe.py`, `perf.py`, `record.py` and manifest checks. Run recordings and timing separately. Browser tests use desktop Chromium and viewport emulation.
+
+## Milestone 4 · 2026-12-13
+
+Tested built output, including real HTTP requests for both authorized review images. No app dependencies were added.
+
+| Check | Result |
+| --- | --- |
+| Build and contents | Passed typecheck, ESLint, standard and review builds. The 23-file standard build contains neither personal image nor a reference to one. The 25-file review includes both approved inputs byte for byte. Local Vite development denied direct requests under the ignored private directory. |
+| Content and navigation | Passed four direct case pages, keyboard skip and return, both languages at ten work-layout sizes, and section navigation at nine sizes from 320 × 640 to 1440 × 900 including landscape and tall portrait. Checked only the eight evidenced tools and one contact destination appear. |
+| Compact menu | Passed Enter, Space, Tab, Shift+Tab, Escape, outside click, close control and return focus. Resizing transfers focus to desktop navigation. Opening the dialog at midpoint held the scroll position and closing it restored wheel scrolling. |
+| History | Chromium restored the selected link and exact scroll position for twelve Back journeys across two builds, two sizes and three starting fragments. Return from full images and the final reveal also passed. |
+| Preferences | Passed device color changes, explicit theme selection, reloads and cross-page persistence. Invalid or denied storage retained in-page controls. Delaying the main script by 650 ms showed the saved Arabic dark layout from the first visible heading. |
+| RTL and motion | Switching language at 0%, 50% and 100% retained progress and stable buffers. All seven forward/reverse checkpoints passed on phone and desktop, including the five-second hold, resize and release checks. Artwork below the header matched the accepted frames pixel for pixel through 90%. The 100% editor image also matched, excluding the link beneath it. |
+| Failures | Passed all eight isolated failed-image requests, JavaScript disabled, reduced motion before and during the session, missing WebGL and context loss. The forced renderer failure emits the expected diagnostic. |
+| Accessibility | Chromium 156 and axe-core found no violations in 24 page scans and six open-menu scans. Reviewed contrast, visible focus, link names and captures manually. Automated scans can leave contrast checks undecided. |
+| Independent engines | WebKitGTK 2.52.6 and Firefox ESR 153.5.1 passed local opening, language, navigation and case-page checks at 320 × 640, 390 × 844, 844 × 390 and 1440 × 900. WebKitGTK also passed 200% zoom at effective widths 320, 390 and 720 in both languages. |
+| Performance | Chromium 156, software WebGL via SwiftShader. Two samples of 80 intervals at each size, median 16.7 ms. At 390 × 844, requested DPR 3, 4,000 points, 585 × 1266 buffer, p95 16.9 ms. At 1440 × 900, requested DPR 2, 10,000 points, 1549 × 968 buffer, p95 16.8–16.9 ms. The lazy motion chunk is unchanged from Milestone 3. |
+
+Repairs during review included restoring the browser Back position, applying stored preferences before first paint, keeping the translated section in view, correcting the indicator at the bottom of tall screens, avoiding clipping of the lowest points by a fixed surface and bounding large headings under WebKit page zoom.
+
+These checks use local Linux engines and emulated viewports. Physical iPhone Safari, device frame timing and authenticated Vercel browsing were not tested for Milestone 4. The earlier iPhone acceptance applies to 2.2. Both new private deployments still require verified Vercel access. See the private handoff for logs, scripts, captures, recordings, manifests and the release record.

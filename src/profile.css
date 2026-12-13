@@ -1,0 +1,105 @@
+#about, #tools {
+  display: grid;
+  column-gap: clamp(2rem, 7vw, 7rem);
+  grid-template-columns: 5fr 7fr;
+  align-items: baseline;
+}
+#about:has(.about) {
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: center;
+}
+.about {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  max-width: 620px;
+  aspect-ratio: 620 / 600;
+}
+.about + h2 { grid-row: 2; grid-column: 2 }
+.about ~ .biography { grid-row: 3; grid-column: 2; margin-top: clamp(1rem, 2vw, 2rem) }
+.biography p:first-child {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(1.4rem, 2.45vw, 2.5rem);
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.biography p:first-child:lang(en) { letter-spacing: -.03em }
+.biography p:first-child:lang(ar) { line-height: 1.6 }
+.biography p + p { color: var(--muted); max-width: 45ch; text-wrap: pretty }
+#tools { border: none; align-items: start }
+#tools h2 { max-width: 10ch; text-wrap: balance }
+#tools dl, #tools dd { margin: 0 }
+#tools dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  flex-wrap: wrap;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+#tools dl > div:first-child { padding-top: .65rem }
+#tools dt { color: var(--muted) }
+#tools dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em 1.1em;
+  font-size: clamp(1.2rem, 1.7vw, 1.7rem);
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+#contact {
+  background: var(--black);
+  color: var(--paper);
+  padding-block: clamp(4rem, 9vw, 9rem) clamp(2.25rem, 4.5vw, 4.5rem);
+}
+#contact h2 {
+  font-size: min(12.7 * var(--vw), 12rem);
+  line-height: 1.12;
+  margin-inline-start: -.05em;
+}
+#contact h2:lang(ar) { font-size: min(15 * var(--vw), 14rem); line-height: 1.4 }
+#contact h2::after {
+  content: '';
+  display: inline-block;
+  width: .13em;
+  height: .13em;
+  margin-inline-start: .04em;
+  border-radius: 50%;
+  background: var(--red);
+}
+.contact-links {
+  margin-top: clamp(2.5rem, 6vw, 6rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.25rem, 2.5vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.contact-links .read-link { font-size: clamp(1.1rem, 1.7vw, 1.6rem) }
+.contact-links .read-link span:first-child { font-size: .85em; font-weight: 500; color: var(--subtle) }
+.contact-links a:last-child { gap: .85rem; font-weight: 600 }
+.contact-links [aria-hidden] { font: 400 1.5rem/1 Manrope, sans-serif }
+
+@media (max-width: 1024px) {
+  #about, #tools { column-gap: 5vw }
+  #tools dl > div { flex-direction: column }
+  #tools dl > div:first-child { padding-top: .25rem }
+}
+@media (max-width: 760px) {
+  #about, #about:has(.about), #tools { display: flex; flex-direction: column; align-items: start }
+  #about h2 { order: -1 }
+  .about { width: min(100%, 26rem); margin-top: 1.5rem }
+  .biography, .about ~ .biography { margin-top: 1.5rem }
+  #tools h2 { max-width: none }
+  #tools dl { margin-top: 1.5rem; width: 100% }
+  #tools dl > div { padding-block: 1.15rem }
+  #tools dd { gap: .2em .9em }
+  .contact-links { gap: 1.25rem; flex-direction: column; align-items: start }
+  .contact-links .read-link { gap: .8rem }
+}
+@media (max-width: 360px) {
+  .contact-links .read-link { font-size: 1rem }
+  #tools dd { font-size: 1.0625rem }
+}
